@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bl1a57ipwivyk"]
+
+[ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="1_u4ejm"]
+[ext_resource type="Script" uid="uid://ck5txi1sjhiij" path="res://scripts/player/panel_inventario.gd" id="2_xk0y0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xk0y0"]
+atlas = ExtResource("1_u4ejm")
+region = Rect2(57.188217, 651.4521, 112.31998, 103.56305)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpbfe"]
+atlas = ExtResource("1_u4ejm")
+region = Rect2(57.188217, 651.4521, 112.31998, 103.56305)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42akt"]
+atlas = ExtResource("1_u4ejm")
+region = Rect2(57.188217, 651.4521, 112.31998, 103.56305)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxlis"]
+atlas = ExtResource("1_u4ejm")
+region = Rect2(57.188217, 651.4521, 112.31998, 103.56305)
+
+[node name="Panel_Inventario" type="Sprite2D" unique_id=430845906]
+texture = ExtResource("1_u4ejm")
+region_enabled = true
+region_rect = Rect2(1205.0911, 273.51843, 516.9092, 488.09534)
+script = ExtResource("2_xk0y0")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=220117953]
+offset_left = -217.93839
+offset_top = -192.32942
+offset_right = 208.31409
+offset_bottom = 192.32945
+columns = 2
+
+[node name="Hueco" type="TextureRect" parent="GridContainer" unique_id=1866663640]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_xk0y0")
+
+[node name="Hueco4" type="TextureRect" parent="GridContainer" unique_id=1174898643]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_fpbfe")
+
+[node name="Hueco2" type="TextureRect" parent="GridContainer" unique_id=1571585670]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_42akt")
+
+[node name="Hueco3" type="TextureRect" parent="GridContainer" unique_id=1559925992]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_kxlis")

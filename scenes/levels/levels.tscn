@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c6h3w3jqatgr6"]
+
+[ext_resource type="Script" uid="uid://dwnq5kwgjgoqu" path="res://scripts/Levels/levels.gd" id="1_1pm3m"]
+[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/tiles/terreno_64.svg" id="3_mqt7b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
+size = Vector2(127, 1120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4vce"]
+size = Vector2(1945, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw6sh"]
+size = Vector2(115, 1111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0087"]
+size = Vector2(1946, 84)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xs5ot"]
+texture = ExtResource("3_mqt7b")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_veoxd"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xs5ot")
+
+[node name="Levels" type="Node2D" unique_id=782149369]
+script = ExtResource("1_1pm3m")
+
+[node name="LimitesMundo" type="Node2D" parent="." unique_id=1405246663]
+
+[node name="LeftWall" type="StaticBody2D" parent="LimitesMundo" unique_id=554741661]
+
+[node name="Left" type="CollisionShape2D" parent="LimitesMundo/LeftWall" unique_id=18870329]
+visible = false
+position = Vector2(-64.5, 550)
+shape = SubResource("RectangleShape2D_uufsd")
+
+[node name="TopWall" type="StaticBody2D" parent="LimitesMundo" unique_id=577552931]
+
+[node name="Top" type="CollisionShape2D" parent="LimitesMundo/TopWall" unique_id=1935341918]
+position = Vector2(963, -31)
+shape = SubResource("RectangleShape2D_v4vce")
+
+[node name="RightWall" type="StaticBody2D" parent="LimitesMundo" unique_id=1265140119]
+
+[node name="Right" type="CollisionShape2D" parent="LimitesMundo/RightWall" unique_id=411469438]
+position = Vector2(1978, 546)
+shape = SubResource("RectangleShape2D_sw6sh")
+
+[node name="BotWall" type="StaticBody2D" parent="LimitesMundo" unique_id=1236926122]
+
+[node name="Bot" type="CollisionShape2D" parent="LimitesMundo/BotWall" unique_id=1328457552]
+position = Vector2(963, 1122)
+shape = SubResource("RectangleShape2D_k0087")
+
+[node name="Fondo" type="Node2D" parent="." unique_id=747043735]
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=399049337]
+tile_set = SubResource("TileSet_veoxd")
+
+[node name="Cornisas_y_puente" type="TileMapLayer" parent="." unique_id=1968713157]
+tile_set = SubResource("TileSet_veoxd")
+
+[node name="Objetos" type="Node2D" parent="." unique_id=802944342]
+
+[node name="Escaleras" type="Node2D" parent="Objetos" unique_id=102790330]
+
+[node name="Cajas" type="Node2D" parent="Objetos" unique_id=691791423]
+
+[node name="Puente" type="Node2D" parent="." unique_id=1918708960]
+position = Vector2(-8, 0)

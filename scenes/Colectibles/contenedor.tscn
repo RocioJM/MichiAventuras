@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dtlltxgvvcne4"]
+
+[ext_resource type="Script" uid="uid://b4d306f5m4kpb" path="res://scripts/Collectibles/contenedor.gd" id="1_uwn1s"]
+[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/tiles/piezasUrbanasV2.png" id="1_x4jmc"]
+[ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="3_33spw"]
+[ext_resource type="PackedScene" uid="uid://bl1a57ipwivyk" path="res://scenes/Player/panel_inventario.tscn" id="3_x24mm"]
+[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_x24mm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
+size = Vector2(216, 186)
+
+[node name="Contenedor" type="Node2D" unique_id=342350273 groups=["contenedores"]]
+script = ExtResource("1_uwn1s")
+metadata/_edit_group_ = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=952167244]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1577631991]
+position = Vector2(-2, -3)
+shape = SubResource("RectangleShape2D_uufsd")
+
+[node name="Cubo" type="Sprite2D" parent="." unique_id=61724922]
+texture = ExtResource("1_x4jmc")
+region_enabled = true
+region_rect = Rect2(574.6137, 542.0789, 145.82477, 192.6098)
+
+[node name="Panel_Inventario" parent="." unique_id=430845906 instance=ExtResource("3_x24mm")]
+visible = false
+position = Vector2(82.00001, -67)
+scale = Vector2(0.35, 0.35)
+
+[node name="PanelSugerencia" type="Sprite2D" parent="." unique_id=497093751]
+visible = false
+position = Vector2(-91, -77)
+scale = Vector2(0.33898303, 0.33898306)
+texture = ExtResource("3_33spw")
+region_enabled = true
+region_rect = Rect2(1165.2001, 142.80013, 124.29993, 118.80003)
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="PanelSugerencia" unique_id=1149081657]
+offset_left = -35.44998
+offset_top = -32.449997
+offset_right = 32.399994
+offset_bottom = 26.549988
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_x24mm")
+theme_override_font_sizes/font_size = 50
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://rfqdqwb1eowk"]
+
+[ext_resource type="PackedScene" uid="uid://cfxuavofptncb" path="res://scenes/levels/level_1.tscn" id="1_txlai"]
+[ext_resource type="PackedScene" uid="uid://bfosxppqlot7k" path="res://scenes/Player/player.tscn" id="2_jrh66"]
+[ext_resource type="Script" uid="uid://8x4d4xfypet1" path="res://scripts/Levels/follow_camera.gd" id="3_jrh66"]
+[ext_resource type="PackedScene" uid="uid://bn4qx7kypwmur" path="res://scenes/levels/hud.tscn" id="4_l0b8t"]
+
+[node name="Environment" type="Node2D" unique_id=791980708]
+
+[node name="Level_1" parent="." unique_id=782149369 instance=ExtResource("1_txlai")]
+
+[node name="Player" parent="." unique_id=1329736067 instance=ExtResource("2_jrh66")]
+position = Vector2(150, 858)
+
+[node name="FollowCamera" type="Camera2D" parent="." unique_id=77536819]
+position = Vector2(960, 540)
+limit_right = 5015
+script = ExtResource("3_jrh66")
+
+[node name="UI_Layer" type="CanvasLayer" parent="." unique_id=169136930]
+
+[node name="HUD" parent="UI_Layer" unique_id=286835244 instance=ExtResource("4_l0b8t")]
+
+[connection signal="energia_cambiada" from="Player" to="UI_Layer/HUD" method="_on_player_energia_cambiada"]

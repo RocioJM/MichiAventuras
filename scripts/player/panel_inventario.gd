@@ -1,0 +1,70 @@
+extends Sprite2D
+
+var tween_lleno: Tween
+
+signal objeto_seleccionado(indice: int)
+
+@onready var grid_container = $GridContainer
+const HUD = preload("res://assets/HUD.png")
+const MAX_HUECOS = 4
+
+var regiones = {
+	"vacio": Rect2(57.188, 651.452, 112.32, 103.563),
+	"llave": Rect2(283.638, 442.282, 113.854, 107.916),
+	"manzana": Rect2(397.638, 442.256, 115.625, 107.916),
+	"piedra": Rect2(513.538, 442.256, 115.625, 107.916),
+	"lata": Rect2(631.21, 441.635, 115.625, 107.916),
+	"raspa": Rect2(749.307, 439.918, 120.499, 112.142)
+}
+
+enum TipoInventario
+{
+	Jugador,
+	Contenedor
+}
+
+var inventario: Array[String] = []
+var tipo: TipoInventario = TipoInventario.Jugador
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	for i in range(MAX_HUECOS):
+		var hueco = grid_container.get_child(i) as TextureRect
+
+		hueco.texture = hueco.texture.duplicate()
+
+		hueco.mouse_filter = Control.MOUSE_FILTER_STOP
+		hueco.gui_input.connect(_on_hueco_gui_input.bind(i))
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+
+func actualizar_inventario():
+	for i in range(MAX_HUECOS):
+		var hueco = grid_container.get_child(i) as TextureRect
+		var atlasText = hueco.texture as AtlasTexture
+		
+		if i < inventario.size():
+			atlasText.region = regiones[inventario[i]]
+		else:
+			atlasText.region = regiones["vacio"]
+
+func _on_hueco_gui_input(event, indice):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if indice < inventario.size():
+				if inventario[indice] != "vacio":
+					objeto_seleccionado.emit(indice)
+					get_viewport().set_input_as_handled() # Marcamos el evento de entrada actual como procesado.
+		
+func parpadear_lleno():
+	if tween_lleno and tween_lleno.is_running():
+		return
+
+	tween_lleno = create_tween()
+
+	# Repetimos el parpadeo 3 veces.
+	for i in range(3):
+		tween_lleno.tween_property(self, "modulate", Color.RED, 0.15)
+		tween_lleno.tween_property(self, "modulate", Color.WHITE, 0.15)

@@ -1,0 +1,16 @@
+MICHI — PROPUESTA VISUAL URBANA LATERAL
+2 de diciembre de 2026
+
+Generado mediante la herramienta integrada image_gen. No se ha añadido nada al proyecto de Godot.
+
+fondo_ciudad_v1.png: fondo ilustrado de barrio al anochecer. Fachadas frontales, tejados distantes, tonos azul pizarra y ventanas ambar. Es una imagen plana: las capas de paralaje no estan separadas ni sus bordes comprobados para repeticion horizontal.
+
+piezas_urbanas_concepto_v1.png: lamina artistica con 24 piezas: bloques de suelo/muro, cornisas, plataformas, cajas, papelera, entrada de alcantarilla, puente, farol, puerta, ventana, balcon y tuberias. Es una propuesta de tileset, NO un atlas tecnico listo para importar. El PNG contiene canal alfa: se han comprobado puntos vacios transparentes y puntos interiores opacos. La vista previa puede mostrar color en el fondo, pero los espacios comprobados tienen alfa cero. Pendiente recortar, normalizar medidas y comprobar uniones. No usar una region arbitraria de 64 px sobre esta lamina.
+
+Prompts utilizados (resumen de especificaciones):
+1. Fondo panoramico 2D lateral ortografico de ciudad europea para aventura de un gatito; ilustracion pintada de cuento, siluetas claras, azul petroleo y pizarra, ventanas ambar, tejados y chimeneas lejanos con niebla, fachadas de ladrillo y yeso, balcones y canalones. Franja inferior despejada para superponer el suelo. Sin personaje, texto, perspectiva isometrica ni plataformas integradas.
+2. Referencia de estilo: fondo anterior. Lamina de 4 filas y 6 columnas con 24 piezas independientes para plataformas 2D laterales, tops horizontales, escala consistente y separacion entre piezas. Bloques con extremos y centros, cornisas, plataformas de madera/metal/tejado, cajas, papelera, muro, alcantarilla, puente, farol, puerta, ventana, balcon y tubos. Fondo transparente solicitado.
+3. Revision de la segunda imagen: eliminar todo el fondo y conservar las 24 piezas y su distribucion, solicitando PNG con alfa. PNG con transparencia comprobada por muestreo; sigue pendiente la preparacion tecnica del atlas.
+
+Siguiente paso: valorar el estilo antes de producir el atlas definitivo con cuadricula, piezas que encajen y capas separadas. El fondo puede servir ya como imagen de referencia o fondo estatico de prueba; las piezas requieren preparacion tecnica.
+

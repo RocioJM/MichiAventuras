@@ -1,0 +1,465 @@
+[gd_scene format=4 uid="uid://b2rjl5qviunw8"]
+
+[ext_resource type="Texture2D" uid="uid://cx0fjecrw7u7b" path="res://assets/fondo_ciudad_repetible_v2.png" id="2_71j1j"]
+[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/tiles/piezas_urbanas_concepto_v1.png" id="3_wpq7f"]
+[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/tiles/terreno_64.svg" id="4_fkb8c"]
+[ext_resource type="Texture2D" uid="uid://dcxjvrxvbsmhg" path="res://assets/escaleras.png" id="4_gb5bi"]
+[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/tiles/piezasUrbanasV2.png" id="4_hotqx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xs5ot"]
+texture = ExtResource("4_fkb8c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -15.805267, -32, -15.805267)
+
+[sub_resource type="TileSet" id="TileSet_veoxd"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xs5ot")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
+size = Vector2(61, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4vce"]
+size = Vector2(41.5, 152)
+
+[node name="Barrio01" type="Node2D" unique_id=782149369]
+
+[node name="Fondo" type="Node2D" parent="." unique_id=747043735]
+
+[node name="@Sprite2D@2" type="Sprite2D" parent="Fondo" unique_id=1020908586]
+modulate = Color(0.65, 0.73, 0.83, 1)
+texture = ExtResource("2_71j1j")
+centered = false
+
+[node name="@Sprite2D@3" type="Sprite2D" parent="Fondo" unique_id=79155424]
+modulate = Color(0.65, 0.73, 0.83, 1)
+position = Vector2(1672, 0)
+texture = ExtResource("2_71j1j")
+centered = false
+
+[node name="@Sprite2D@4" type="Sprite2D" parent="Fondo" unique_id=284390541]
+modulate = Color(0.65, 0.73, 0.83, 1)
+position = Vector2(3344, 0)
+texture = ExtResource("2_71j1j")
+centered = false
+
+[node name="Fachadas1" type="Node2D" parent="." unique_id=1889087123]
+
+[node name="_Polygon2D_5" type="Polygon2D" parent="Fachadas1" unique_id=1215601682]
+position = Vector2(1024, 532)
+color = Color(0.65, 0.72, 0.8, 1)
+texture = ExtResource("3_wpq7f")
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 364, 0, 364)
+uv = PackedVector2Array(308, 123, 520, 123, 520, 256, 308, 256)
+
+[node name="@Sprite2D@6" type="Sprite2D" parent="Fachadas1" unique_id=1827771419]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1103, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@7" type="Sprite2D" parent="Fachadas1" unique_id=659392641]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1103, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@8" type="Sprite2D" parent="Fachadas1" unique_id=1945461618]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1231, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@9" type="Sprite2D" parent="Fachadas1" unique_id=57437799]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1231, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@10" type="Sprite2D" parent="Fachadas1" unique_id=607891996]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1359, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@11" type="Sprite2D" parent="Fachadas1" unique_id=823702000]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1359, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@12" type="Sprite2D" parent="Fachadas1" unique_id=587236912]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1487, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@13" type="Sprite2D" parent="Fachadas1" unique_id=1958195868]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1487, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Polygon2D@14" type="Polygon2D" parent="Fachadas1" unique_id=190921318]
+position = Vector2(1856, 468)
+color = Color(0.65, 0.72, 0.8, 1)
+texture = ExtResource("3_wpq7f")
+polygon = PackedVector2Array(0, 0, 384, 0, 384, 428, 0, 428)
+uv = PackedVector2Array(308, 123, 520, 123, 520, 256, 308, 256)
+
+[node name="@Sprite2D@15" type="Sprite2D" parent="Fachadas1" unique_id=536979803]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1935, 564)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@16" type="Sprite2D" parent="Fachadas1" unique_id=2130773006]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1935, 714)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@17" type="Sprite2D" parent="Fachadas1" unique_id=1151814998]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(1935, 864)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@18" type="Sprite2D" parent="Fachadas1" unique_id=1060322149]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2063, 564)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@19" type="Sprite2D" parent="Fachadas1" unique_id=2064148919]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2063, 714)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@20" type="Sprite2D" parent="Fachadas1" unique_id=1634078148]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2063, 864)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@21" type="Sprite2D" parent="Fachadas1" unique_id=1080856639]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2191, 564)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@22" type="Sprite2D" parent="Fachadas1" unique_id=2021254334]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2191, 714)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@23" type="Sprite2D" parent="Fachadas1" unique_id=518910956]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(2191, 864)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Polygon2D@24" type="Polygon2D" parent="Fachadas1" unique_id=239620108]
+position = Vector2(3520, 532)
+color = Color(0.65, 0.72, 0.8, 1)
+texture = ExtResource("3_wpq7f")
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 364, 0, 364)
+uv = PackedVector2Array(308, 123, 520, 123, 520, 256, 308, 256)
+
+[node name="@Sprite2D@25" type="Sprite2D" parent="Fachadas1" unique_id=658858290]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3599, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@26" type="Sprite2D" parent="Fachadas1" unique_id=659834162]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3599, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@27" type="Sprite2D" parent="Fachadas1" unique_id=1378952575]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3727, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@28" type="Sprite2D" parent="Fachadas1" unique_id=67158176]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3727, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@29" type="Sprite2D" parent="Fachadas1" unique_id=1262213087]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3855, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@30" type="Sprite2D" parent="Fachadas1" unique_id=974236953]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3855, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@31" type="Sprite2D" parent="Fachadas1" unique_id=1491710472]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3983, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@32" type="Sprite2D" parent="Fachadas1" unique_id=119560420]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(3983, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@33" type="Sprite2D" parent="Fachadas1" unique_id=348453034]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(4111, 628)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="@Sprite2D@34" type="Sprite2D" parent="Fachadas1" unique_id=1221904289]
+modulate = Color(0.75, 0.78, 0.8, 1)
+position = Vector2(4111, 778)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(560, 787, 160, 202)
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=399049337]
+tile_map_data = PackedByteArray("AAAAAA4AAAAAAAAAAAAAAA8AAAABAAAAAAAAABAAAAABAAAAAAABAA4AAAAAAAAAAAABAA8AAAABAAAAAAABABAAAAABAAAAAAACAA4AAAAAAAAAAAACAA8AAAABAAAAAAACABAAAAABAAAAAAADAA4AAAAAAAAAAAADAA8AAAABAAAAAAADABAAAAABAAAAAAAEAA4AAAAAAAAAAAAEAA8AAAABAAAAAAAEABAAAAABAAAAAAAFAA4AAAAAAAAAAAAFAA8AAAABAAAAAAAFABAAAAABAAAAAAAGAA4AAAAAAAAAAAAGAA8AAAABAAAAAAAGABAAAAABAAAAAAAHAA4AAAAAAAAAAAAHAA8AAAABAAAAAAAHABAAAAABAAAAAAAIAA4AAAAAAAAAAAAIAA8AAAABAAAAAAAIABAAAAABAAAAAAAJAA4AAAAAAAAAAAAJAA8AAAABAAAAAAAJABAAAAABAAAAAAAKAA4AAAAAAAAAAAAKAA8AAAABAAAAAAAKABAAAAABAAAAAAALAA4AAAAAAAAAAAALAA8AAAABAAAAAAALABAAAAABAAAAAAAMAA4AAAAAAAAAAAAMAA8AAAABAAAAAAAMABAAAAABAAAAAAANAA4AAAAAAAAAAAANAA8AAAABAAAAAAANABAAAAABAAAAAAAOAA4AAAAAAAAAAAAOAA8AAAABAAAAAAAOABAAAAABAAAAAAAPAA4AAAAAAAAAAAAPAA8AAAABAAAAAAAPABAAAAABAAAAAAAQAA4AAAAAAAAAAAAQAA8AAAABAAAAAAAQABAAAAABAAAAAAARAA4AAAAAAAAAAAARAA8AAAABAAAAAAARABAAAAABAAAAAAASAA4AAAAAAAAAAAASAA8AAAABAAAAAAASABAAAAABAAAAAAATAA4AAAAAAAAAAAATAA8AAAABAAAAAAATABAAAAABAAAAAAAUAA4AAAAAAAAAAAAUAA8AAAABAAAAAAAUABAAAAABAAAAAAAVAA4AAAAAAAAAAAAVAA8AAAABAAAAAAAVABAAAAABAAAAAAAWAA4AAAAAAAAAAAAWAA8AAAABAAAAAAAWABAAAAABAAAAAAAXAA4AAAAAAAAAAAAXAA8AAAABAAAAAAAXABAAAAABAAAAAAAYAA4AAAAAAAAAAAAYAA8AAAABAAAAAAAYABAAAAABAAAAAAAZAA4AAAAAAAAAAAAZAA8AAAABAAAAAAAZABAAAAABAAAAAAAaAA4AAAAAAAAAAAAaAA8AAAABAAAAAAAaABAAAAABAAAAAAAbAA4AAAAAAAAAAAAbAA8AAAABAAAAAAAbABAAAAABAAAAAAAcAA4AAAAAAAAAAAAcAA8AAAABAAAAAAAcABAAAAABAAAAAAAdAA4AAAAAAAAAAAAdAA8AAAABAAAAAAAdABAAAAABAAAAAAAeAA4AAAAAAAAAAAAeAA8AAAABAAAAAAAeABAAAAABAAAAAAAfAA4AAAAAAAAAAAAfAA8AAAABAAAAAAAfABAAAAABAAAAAAAgAA4AAAAAAAAAAAAgAA8AAAABAAAAAAAgABAAAAABAAAAAAAhAA4AAAAAAAAAAAAhAA8AAAABAAAAAAAhABAAAAABAAAAAAAiAA4AAAAAAAAAAAAiAA8AAAABAAAAAAAiABAAAAABAAAAAAAjAA4AAAAAAAAAAAAjAA8AAAABAAAAAAAjABAAAAABAAAAAAAkAA4AAAAAAAAAAAAkAA8AAAABAAAAAAAkABAAAAABAAAAAAAlAA4AAAAAAAAAAAAlAA8AAAABAAAAAAAlABAAAAABAAAAAAAmAA4AAAAAAAAAAAAmAA8AAAABAAAAAAAmABAAAAABAAAAAAAnAA4AAAAAAAAAAAAnAA8AAAABAAAAAAAnABAAAAABAAAAAAAoAA4AAAAAAAAAAAAoAA8AAAABAAAAAAAoABAAAAABAAAAAAApAA4AAAAAAAAAAAApAA8AAAABAAAAAAApABAAAAABAAAAAAAqAA4AAAAAAAAAAAAqAA8AAAABAAAAAAAqABAAAAABAAAAAAArAA4AAAAAAAAAAAArAA8AAAABAAAAAAArABAAAAABAAAAAAAsAA4AAAAAAAAAAAAsAA8AAAABAAAAAAAsABAAAAABAAAAAAAtAA4AAAAAAAAAAAAtAA8AAAABAAAAAAAtABAAAAABAAAAAAAuAA4AAAAAAAAAAAAuAA8AAAABAAAAAAAuABAAAAABAAAAAAAvAA4AAAAAAAAAAAAvAA8AAAABAAAAAAAvABAAAAABAAAAAAAwAA4AAAAAAAAAAAAwAA8AAAABAAAAAAAwABAAAAABAAAAAAAxAA4AAAAAAAAAAAAxAA8AAAABAAAAAAAxABAAAAABAAAAAAAyAA4AAAAAAAAAAAAyAA8AAAABAAAAAAAyABAAAAABAAAAAAAzAA4AAAAAAAAAAAAzAA8AAAABAAAAAAAzABAAAAABAAAAAAA0AA4AAAAAAAAAAAA0AA8AAAABAAAAAAA0ABAAAAABAAAAAAA1AA4AAAAAAAAAAAA1AA8AAAABAAAAAAA1ABAAAAABAAAAAAA2AA4AAAAAAAAAAAA2AA8AAAABAAAAAAA2ABAAAAABAAAAAAA3AA4AAAAAAAAAAAA3AA8AAAABAAAAAAA3ABAAAAABAAAAAAA4AA4AAAAAAAAAAAA4AA8AAAABAAAAAAA4ABAAAAABAAAAAAA5AA4AAAAAAAAAAAA5AA8AAAABAAAAAAA5ABAAAAABAAAAAAA6AA4AAAAAAAAAAAA6AA8AAAABAAAAAAA6ABAAAAABAAAAAAA7AA4AAAAAAAAAAAA7AA8AAAABAAAAAAA7ABAAAAABAAAAAAA8AA4AAAAAAAAAAAA8AA8AAAABAAAAAAA8ABAAAAABAAAAAAA9AA4AAAAAAAAAAAA9AA8AAAABAAAAAAA9ABAAAAABAAAAAAA+AA4AAAAAAAAAAAA+AA8AAAABAAAAAAA+ABAAAAABAAAAAAA/AA4AAAAAAAAAAAA/AA8AAAABAAAAAAA/ABAAAAABAAAAAABAAA4AAAAAAAAAAABAAA8AAAABAAAAAABAABAAAAABAAAAAABBAA4AAAAAAAAAAABBAA8AAAABAAAAAABBABAAAAABAAAAAABCAA4AAAAAAAAAAABDAA4AAAAAAAAAAABEAA4AAAAAAAAAAABFAA4AAAAAAAAAAABGAA4AAAAAAAAAAABHAA4AAAAAAAAAAABIAA4AAAAAAAAAAABJAA4AAAAAAAAAAABKAA4AAAAAAAAAAABLAA4AAAAAAAAAAABMAA4AAAAAAAAAAABNAA4AAAAAAAAAAABOAA4AAAAAAAAAAABCAA8AAAABAAAAAABDAA8AAAABAAAAAABEAA8AAAABAAAAAABFAA8AAAABAAAAAABGAA8AAAABAAAAAABHAA8AAAABAAAAAABIAA8AAAABAAAAAABJAA8AAAABAAAAAABKAA8AAAABAAAAAABLAA8AAAABAAAAAABMAA8AAAABAAAAAABNAA8AAAABAAAAAABOAA8AAAABAAAAAABOABAAAAABAAAAAABNABAAAAABAAAAAABMABAAAAABAAAAAABLABAAAAABAAAAAABKABAAAAABAAAAAABJABAAAAABAAAAAABIABAAAAABAAAAAABHABAAAAABAAAAAABGABAAAAABAAAAAABFABAAAAABAAAAAABEABAAAAABAAAAAABDABAAAAABAAAAAABCABAAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_veoxd")
+
+[node name="Cornisas_y_puente" type="TileMapLayer" parent="." unique_id=1968713157]
+tile_map_data = PackedByteArray("AAAIAAwAAAACAAAAAAAJAAwAAAACAAAAAAAKAAwAAAACAAAAAAAMAAoAAAACAAAAAAANAAoAAAACAAAAAAAOAAoAAAACAAAAAAAQAAgAAAACAAAAAAARAAgAAAACAAAAAAASAAgAAAACAAAAAAATAAgAAAACAAAAAAAUAAgAAAACAAAAAAAVAAgAAAACAAAAAAAWAAgAAAACAAAAAAAXAAgAAAACAAAAAAAdAAcAAAACAAAAAAAeAAcAAAACAAAAAAAfAAcAAAACAAAAAAAgAAcAAAACAAAAAAAhAAcAAAACAAAAAAAiAAcAAAACAAAAAAAmAAkAAAACAAAAAAAnAAkAAAACAAAAAAAoAAkAAAACAAAAAAAqAAsAAAACAAAAAAArAAsAAAACAAAAAAAsAAsAAAACAAAAAAAvAAwAAAACAAAAAAAwAAwAAAACAAAAAAAxAAwAAAACAAAAAAAzAAoAAAACAAAAAAA0AAoAAAACAAAAAAA1AAoAAAACAAAAAAA3AAgAAAACAAAAAAA4AAgAAAACAAAAAAA5AAgAAAACAAAAAAA6AAgAAAACAAAAAAA7AAgAAAACAAAAAAA8AAgAAAACAAAAAAA9AAgAAAACAAAAAAA+AAgAAAACAAAAAAA/AAgAAAACAAAAAABAAAgAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_veoxd")
+
+[node name="Objetos" type="Node2D" parent="." unique_id=802944342]
+
+[node name="Caja" type="Node2D" parent="Objetos" unique_id=738168783]
+position = Vector2(370, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja" unique_id=955181080]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Objetos/Caja" unique_id=266858976]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objetos/Caja/StaticBody2D" unique_id=526370360]
+position = Vector2(-0.5, -57.5)
+shape = SubResource("RectangleShape2D_uufsd")
+one_way_collision = true
+
+[node name="Caja02" type="Node2D" parent="Objetos" unique_id=1265704789]
+position = Vector2(850, 640)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja02" unique_id=1167656937]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="Caja03" type="Node2D" parent="Objetos" unique_id=2046702819]
+position = Vector2(1330, 512)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja03" unique_id=1314547650]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="Caja04" type="Node2D" parent="Objetos" unique_id=1319747867]
+position = Vector2(2110, 448)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja04" unique_id=1921110229]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="Caja05" type="Node2D" parent="Objetos" unique_id=1141659667]
+position = Vector2(2790, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja05" unique_id=1197145021]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="Caja06" type="Node2D" parent="Objetos" unique_id=382630926]
+position = Vector2(3360, 640)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Caja06" unique_id=1962852654]
+position = Vector2(0, -30.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="Contenedor" type="Node2D" parent="Objetos" unique_id=1631514098]
+position = Vector2(620, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Contenedor" unique_id=849035569]
+position = Vector2(0, -50.875)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(576, 546, 145, 185)
+
+[node name="Contenedor02" type="Node2D" parent="Objetos" unique_id=341331345]
+position = Vector2(1720, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Contenedor02" unique_id=493366928]
+position = Vector2(0, -50.875)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(576, 546, 145, 185)
+
+[node name="Contenedor03" type="Node2D" parent="Objetos" unique_id=1832746499]
+position = Vector2(3130, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Contenedor03" unique_id=760710128]
+position = Vector2(0, -50.875)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(576, 546, 145, 185)
+
+[node name="Alcantarilla" type="Node2D" parent="Objetos" unique_id=1412281990]
+position = Vector2(2380, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Alcantarilla" unique_id=448204376]
+position = Vector2(0, -51.025)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(1011, 570, 224, 157)
+
+[node name="Refugio" type="Node2D" parent="Objetos" unique_id=1577789870]
+position = Vector2(3980, 512)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Refugio" unique_id=57557766]
+position = Vector2(0, -76.05)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(330, 766, 150, 234)
+
+[node name="Farola" type="Node2D" parent="Objetos" unique_id=568613159]
+position = Vector2(2590, 896)
+
+[node name="Sprite" type="Sprite2D" parent="Objetos/Farola" unique_id=2125832288]
+position = Vector2(0, -43.2)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_wpq7f")
+region_enabled = true
+region_rect = Rect2(86, 788, 154, 192)
+
+[node name="Escalera" type="Node2D" parent="Objetos" unique_id=1416981660]
+
+[node name="Area2D" type="Area2D" parent="Objetos/Escalera" unique_id=86457206]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objetos/Escalera/Area2D" unique_id=2019683860]
+position = Vector2(790.25, 716)
+shape = SubResource("RectangleShape2D_v4vce")
+
+[node name="EscaleraImg" type="Sprite2D" parent="Objetos/Escalera" unique_id=334946064]
+position = Vector2(789, 716)
+scale = Vector2(0.24698795, 0.24698795)
+texture = ExtResource("4_gb5bi")
+region_enabled = true
+region_rect = Rect2(0, 0, 249.00446, 612)
+
+[node name="Puente" type="Node2D" parent="." unique_id=1918708960]
+position = Vector2(-8, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Puente" unique_id=472678722]
+position = Vector2(1598.1136, 496.375)
+scale = Vector2(0.5367133, 0.5367133)
+texture = ExtResource("4_hotqx")
+region_enabled = true
+region_rect = Rect2(1261.5743, 577.9407, 234.32874, 143.50116)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Puente" unique_id=1175399971]
+position = Vector2(1707, 496)
+scale = Vector2(0.5367133, 0.5367133)
+texture = ExtResource("4_hotqx")
+region_enabled = true
+region_rect = Rect2(1261.5743, 577.9407, 234.32874, 143.50116)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Puente" unique_id=67830209]
+position = Vector2(1815, 496)
+scale = Vector2(0.5367133, 0.5367133)
+texture = ExtResource("4_hotqx")
+region_enabled = true
+region_rect = Rect2(1261.5743, 577.9407, 234.32874, 143.50116)

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dhqmqavemx531"]
+
+[ext_resource type="Script" uid="uid://bpy2yscvw0fg1" path="res://scripts/Bosses/enemies.gd" id="1_ht5g1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht5g1"]
+
+[node name="Enemies" type="Node2D" unique_id=2112896638]
+script = ExtResource("1_ht5g1")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=387627633]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1508095781]
+
+[node name="ZonaDeteccion" type="Area2D" parent="CharacterBody2D" unique_id=565570527]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/ZonaDeteccion" unique_id=1008973787]
+
+[node name="Bocadillos" type="Sprite2D" parent="." unique_id=891184391]
+texture = SubResource("AtlasTexture_ht5g1")
+
+[node name="TimerBocadillos" type="Timer" parent="." unique_id=915981902]
+
+[connection signal="area_entered" from="CharacterBody2D/ZonaDeteccion" to="." method="_on_zona_deteccion_area_entered"]
+[connection signal="area_exited" from="CharacterBody2D/ZonaDeteccion" to="." method="_on_zona_deteccion_area_exited"]
+[connection signal="timeout" from="TimerBocadillos" to="." method="_on_timer_bocadillos_timeout"]

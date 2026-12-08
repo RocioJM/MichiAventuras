@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dw6bdle40j5kt"]
+
+[ext_resource type="Script" uid="uid://dhbcy7bctm2y" path="res://scripts/Collectibles/caja.gd" id="1_51s5l"]
+[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/tiles/piezas_urbanas_concepto_v1.png" id="1_e1uwq"]
+[ext_resource type="PackedScene" uid="uid://ddewjulvaskpg" path="res://particles/explosion.tscn" id="2_fkr5o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51s5l"]
+size = Vector2(61, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
+size = Vector2(61, 58)
+
+[node name="Caja" type="Node2D" unique_id=520558035 groups=["cajas"]]
+script = ExtResource("1_51s5l")
+explosion_scene = ExtResource("2_fkr5o")
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1494261044]
+position = Vector2(0, -30.200012)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_e1uwq")
+region_enabled = true
+region_rect = Rect2(85, 573, 160, 151)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=327915760]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2005214924]
+position = Vector2(-0.5, -57.5)
+shape = SubResource("RectangleShape2D_51s5l")
+one_way_collision = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1084509246]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=401013999]
+position = Vector2(-0.5, -30)
+shape = SubResource("RectangleShape2D_uufsd")
