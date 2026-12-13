@@ -1,26 +1,27 @@
 [gd_scene format=3 uid="uid://bfosxppqlot7k"]
 
 [ext_resource type="Script" uid="uid://pmmruraoj1il" path="res://scripts/player/player.gd" id="1_1kbk7"]
-[ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/Michi_SpriteSheet_64.png" id="1_cyojo"]
-[ext_resource type="Texture2D" uid="uid://plkxjys8616i" path="res://assets/Michi_SpriteSheet_64_Acciones.png" id="2_gqjuk"]
+[ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/player/Michi_SpriteSheet_64.png" id="1_cyojo"]
+[ext_resource type="Texture2D" uid="uid://plkxjys8616i" path="res://assets/player/Michi_SpriteSheet_64_Acciones.png" id="2_gqjuk"]
+[ext_resource type="Texture2D" uid="uid://dgufjrculiv27" path="res://assets/player/Hoja de sprites_ gatitos pixel art grises con bandana roja.png" id="2_uiqp4"]
 [ext_resource type="PackedScene" uid="uid://bl1a57ipwivyk" path="res://scenes/Player/panel_inventario.tscn" id="4_c4h5g"]
-[ext_resource type="Texture2D" uid="uid://bpoyouwfnacs0" path="res://assets/player/Michi_spritesheet_64x64.png" id="4_uiqp4"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="5_hvfru"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_23nhs"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(0, 64, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(0, 443, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kxlis"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(64, 64, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(443, 443, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbyvq"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(128, 64, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(886, 443, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hc2s7"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(192, 64, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(1329, 443, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_soqw8"]
 atlas = ExtResource("2_gqjuk")
@@ -167,12 +168,12 @@ atlas = ExtResource("1_cyojo")
 region = Rect2(192, 832, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4bupc"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(192, 64, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(1329, 443, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y20s"]
-atlas = ExtResource("4_uiqp4")
-region = Rect2(192, 0, 64, 64)
+atlas = ExtResource("2_uiqp4")
+region = Rect2(1329, 0, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8khf"]
 atlas = ExtResource("1_cyojo")
@@ -617,6 +618,10 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uufsd"]
+atlas = ExtResource("5_hvfru")
+region = Rect2(1669, 216.49979, 416.99976, 312.50034)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ipg72"]
 radius = 22.0
 height = 56.0
@@ -629,8 +634,15 @@ script = ExtResource("1_1kbk7")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1247854554]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_uufsd")
-animation = &"equipar"
+animation = &"objeto_equipado"
 autoplay = "idle_down"
+
+[node name="PuntoEquipamiento" type="Marker2D" parent="." unique_id=192321933]
+
+[node name="SprObjetoEquipado" type="Sprite2D" parent="PuntoEquipamiento" unique_id=794705859]
+visible = false
+scale = Vector2(0.06, 0.06)
+texture = SubResource("AtlasTexture_uufsd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1605541258]
 position = Vector2(3, 5)

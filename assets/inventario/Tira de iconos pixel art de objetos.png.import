@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fyxqupv1n0qa"
-path="res://.godot/imported/guiaSpriteShet.png-09da0f060899dadc551b56b382ce7bf9.ctex"
+uid="uid://caiw8vtsrbsww"
+path="res://.godot/imported/Tira de iconos pixel art de objetos.png-1cc3f5a8936ba6a41112e0978897814a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/guiaSpriteShet.png"
-dest_files=["res://.godot/imported/guiaSpriteShet.png-09da0f060899dadc551b56b382ce7bf9.ctex"]
+source_file="res://assets/inventario/Tira de iconos pixel art de objetos.png"
+dest_files=["res://.godot/imported/Tira de iconos pixel art de objetos.png-1cc3f5a8936ba6a41112e0978897814a.ctex"]
 
 [params]
 

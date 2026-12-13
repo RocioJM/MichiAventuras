@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpoyouwfnacs0"
-path="res://.godot/imported/Michi_spritesheet_64x64.png-ad869b97cc799513874dba88395536dc.ctex"
+uid="uid://fyxqupv1n0qa"
+path="res://.godot/imported/guiaSpriteShet.png-a58006d7c46385a4673ccf1a0c7cb506.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Michi_spritesheet_64x64.png"
-dest_files=["res://.godot/imported/Michi_spritesheet_64x64.png-ad869b97cc799513874dba88395536dc.ctex"]
+source_file="res://assets/player/guiaSpriteShet.png"
+dest_files=["res://.godot/imported/guiaSpriteShet.png-a58006d7c46385a4673ccf1a0c7cb506.ctex"]
 
 [params]
 
