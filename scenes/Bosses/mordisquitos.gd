@@ -5,6 +5,8 @@ const HUD = preload("res://assets/bosses/Mordisquitos/Burbujas de diálogo del j
 @onready var collision_idle = $CharacterBody2D/CollisionShape2D
 @onready var collision_walk = $CharacterBody2D/CollisionWalk
 
+var atacando := false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	rellenar_variables()
@@ -37,7 +39,7 @@ func _on_animated_sprite_2d_animation_changed():
 	if not is_node_ready():
 		return
 	
-	if animated_sprite_2d.animation in ["walk_left", "walk_right"]:
+	if animated_sprite_2d.animation in ["walk_left", "walk_right", "BocadoDer", "BocadoIzq"]:
 		collision_idle.set_deferred("disabled", true)
 		collision_walk.set_deferred("disabled", false)
 	else:
@@ -45,6 +47,9 @@ func _on_animated_sprite_2d_animation_changed():
 		collision_walk.set_deferred("disabled", true)
 
 func mostrar_bocadillo():
+	if atacando:
+		return
+	
 	super.mostrar_bocadillo()
 	
 	if bocadillos.visible:
@@ -52,6 +57,10 @@ func mostrar_bocadillo():
 
 func ocultar_bocadillo():
 	super.ocultar_bocadillo()
+	
+	if atacando:
+		return
+	
 	if en_alerta:
 		animated_sprite_2d.play("alert")
 	else:
@@ -64,3 +73,31 @@ func _on_zona_deteccion_area_entered(area):
 func _on_zona_deteccion_area_exited(area):
 	super._on_zona_deteccion_area_exited(area)
 	animated_sprite_2d.play("idle")
+
+func atacar(jugador):
+	if atacando:
+		return
+
+	atacando = true
+
+	ocultar_bocadillo()
+
+	if jugador.global_position.x < animated_sprite_2d.global_position.x:
+		animated_sprite_2d.play("BocadoIzq")
+	else:
+		animated_sprite_2d.play("BocadoDer")
+
+	while animated_sprite_2d.frame < 2:
+		await animated_sprite_2d.frame_changed
+
+	if is_instance_valid(jugador):
+		jugador.recibir_daño("mordisco", animated_sprite_2d.global_position)
+
+	await animated_sprite_2d.animation_finished
+
+	atacando = false
+
+	if en_alerta:
+		animated_sprite_2d.play("alert")
+	else:
+		animated_sprite_2d.play("idle")

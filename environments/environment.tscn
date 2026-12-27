@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cfxuavofptncb" path="res://scenes/levels/level_1.tscn" id="1_txlai"]
 [ext_resource type="PackedScene" uid="uid://bfosxppqlot7k" path="res://scenes/Player/player.tscn" id="2_jrh66"]
 [ext_resource type="Script" uid="uid://8x4d4xfypet1" path="res://scripts/Levels/follow_camera.gd" id="3_jrh66"]
+[ext_resource type="Script" uid="uid://djcdlk3ycitdj" path="res://scripts/player/efectos_pantalla.gd" id="4_hk7ok"]
 [ext_resource type="PackedScene" uid="uid://bn4qx7kypwmur" path="res://scenes/levels/hud.tscn" id="4_l0b8t"]
+[ext_resource type="PackedScene" uid="uid://b558ktewc3grn" path="res://scenes/Companions/mariposa.tscn" id="5_gu4w3"]
 
 [node name="Environment" type="Node2D" unique_id=791980708]
 
@@ -19,6 +21,42 @@ script = ExtResource("3_jrh66")
 
 [node name="UI_Layer" type="CanvasLayer" parent="." unique_id=169136930]
 
+[node name="EfectosPantalla" type="Control" parent="UI_Layer" unique_id=1178611039]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_hk7ok")
+
+[node name="Destello" type="ColorRect" parent="UI_Layer/EfectosPantalla" unique_id=1016517366]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="FundidoNegro" type="ColorRect" parent="UI_Layer/EfectosPantalla" unique_id=1706984753]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="HUD" parent="UI_Layer" unique_id=286835244 instance=ExtResource("4_l0b8t")]
 
+[node name="Mariposa" parent="." unique_id=508240331 instance=ExtResource("5_gu4w3")]
+
 [connection signal="energia_cambiada" from="Player" to="UI_Layer/HUD" method="_on_player_energia_cambiada"]
+[connection signal="vida_cambiada" from="Player" to="UI_Layer/HUD" method="_on_player_vida_cambiada"]

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dibk7485p5hue"]
+
+[ext_resource type="Script" uid="uid://6klqogdfq34y" path="res://scripts/Collectibles/collectible.gd" id="1_x252v"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="2_omb20"]
+[ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="3_qiih2"]
+[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_cnwoh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uufsd"]
+atlas = ExtResource("2_omb20")
+region = Rect2(902.6124, 246.50003, 333.4879, 289.30014)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v4vce"]
+radius = 8.062258
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dfjoo"]
+radius = 37.61981
+
+[node name="Collectible" type="RigidBody2D" unique_id=1854877104 groups=["collectibles"]]
+collision_layer = 64
+continuous_cd = 2
+script = ExtResource("1_x252v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119476156]
+scale = Vector2(0.06, 0.06)
+texture = SubResource("AtlasTexture_uufsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699909997]
+visible = false
+shape = SubResource("CircleShape2D_v4vce")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=85501456]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1828790278]
+position = Vector2(0.5, 0)
+shape = SubResource("CircleShape2D_dfjoo")
+
+[node name="PanelSugerencia" type="Sprite2D" parent="." unique_id=809287968]
+visible = false
+position = Vector2(-29, -27.000004)
+scale = Vector2(0.33898303, 0.33898306)
+texture = ExtResource("3_qiih2")
+region_enabled = true
+region_rect = Rect2(1165.2001, 142.80013, 124.29993, 118.80003)
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="PanelSugerencia" unique_id=1992879011]
+offset_left = -35.44998
+offset_top = -32.449997
+offset_right = 32.399994
+offset_bottom = 26.549988
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_cnwoh")
+theme_override_font_sizes/font_size = 50
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_zona_recogida_body_entered"]
+[connection signal="body_exited" from="Hurtbox" to="." method="_on_zona_recogida_body_exited"]

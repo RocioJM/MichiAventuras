@@ -2,8 +2,41 @@
 
 [ext_resource type="PackedScene" uid="uid://dhqmqavemx531" path="res://scenes/Bosses/enemies.tscn" id="1_h4rjh"]
 [ext_resource type="Script" uid="uid://47ifc6on4ff1" path="res://scenes/Bosses/mordisquitos.gd" id="2_ksds3"]
+[ext_resource type="Texture2D" uid="uid://biqgaikfyhdiv" path="res://assets/bosses/Mordisquitos/MordisquitosBocado.png" id="3_e45rt"]
 [ext_resource type="Texture2D" uid="uid://ct7y0yxpeo0qy" path="res://assets/bosses/Mordisquitos/Hoja de sprites de rata pixelada.png" id="3_sgdoe"]
 [ext_resource type="Texture2D" uid="uid://j24kywesmj3d" path="res://assets/bosses/Mordisquitos/Burbujas de diálogo del jefe rata пера.png" id="4_c0ckw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5www4"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyim1"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqf1a"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk5c8"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7a5o"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfxp1"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn67i"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqmrm"]
+atlas = ExtResource("3_e45rt")
+region = Rect2(1329, 0, 443, 443)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c0ckw"]
 atlas = ExtResource("3_sgdoe")
@@ -87,6 +120,40 @@ region = Rect2(1050, 672, 350, 224)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uufsd"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5www4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyim1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqf1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk5c8")
+}],
+"loop": 0,
+"name": &"BocadoDer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7a5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfxp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn67i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqmrm")
+}],
+"loop": 0,
+"name": &"BocadoIzq",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c0ckw")
@@ -180,6 +247,12 @@ height = 250.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht5g1"]
 size = Vector2(1572, 745)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbbup"]
+size = Vector2(491, 283)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yswvr"]
+size = Vector2(2921, 293)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ht5g1"]
 atlas = ExtResource("4_c0ckw")
 region = Rect2(796.00006, 815.00006, 726.0684, 197.4668)
@@ -189,7 +262,7 @@ script = ExtResource("2_ksds3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="0" unique_id=1770980676]
 sprite_frames = SubResource("SpriteFrames_uufsd")
-animation = &"talking"
+animation = &"BocadoIzq"
 autoplay = "idle"
 
 [node name="CollisionShape2D" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="1" unique_id=1508095781]
@@ -211,6 +284,22 @@ collision_mask = 2
 [node name="CollisionShape2D" parent="CharacterBody2D/ZonaDeteccion" index="0" unique_id=1008973787]
 position = Vector2(0, -250.5)
 shape = SubResource("RectangleShape2D_ht5g1")
+
+[node name="ZonaAtaque" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="4" unique_id=785831758]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="CharacterBody2D/ZonaAtaque" index="0" unique_id=1943217108]
+position = Vector2(-2.5, -20.5)
+shape = SubResource("RectangleShape2D_mbbup")
+
+[node name="ZonaRuido" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="5" unique_id=637165981]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" parent="CharacterBody2D/ZonaRuido" index="0" unique_id=1599904711]
+position = Vector2(-4.5, -27.5)
+shape = SubResource("RectangleShape2D_yswvr")
 
 [node name="Bocadillos" parent="." index="1" unique_id=891184391]
 visible = false

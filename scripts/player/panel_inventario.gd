@@ -3,6 +3,7 @@ extends Sprite2D
 var tween_lleno: Tween
 
 signal objeto_seleccionado(indice: int)
+signal objeto_soltado(indice: int)
 
 @onready var grid_container = $GridContainer
 const HUD = preload("res://assets/HUD.png")
@@ -51,12 +52,18 @@ func actualizar_inventario():
 			atlasText.region = regiones["vacio"]
 
 func _on_hueco_gui_input(event, indice):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if indice < inventario.size():
-				if inventario[indice] != "vacio":
+	if event is InputEventMouseButton and event.pressed:
+		if indice < inventario.size():
+			if inventario[indice] != "vacio":
+
+				if event.button_index == MOUSE_BUTTON_LEFT:
 					objeto_seleccionado.emit(indice)
 					get_viewport().set_input_as_handled() # Marcamos el evento de entrada actual como procesado.
+
+				elif event.is_action_pressed("soltar_objeto"):
+					if tipo == TipoInventario.Jugador:
+						objeto_soltado.emit(indice)
+						get_viewport().set_input_as_handled() # Marcamos el evento de entrada actual como procesado.
 		
 func parpadear_lleno():
 	if tween_lleno and tween_lleno.is_running():
@@ -68,3 +75,7 @@ func parpadear_lleno():
 	for i in range(3):
 		tween_lleno.tween_property(self, "modulate", Color.RED, 0.15)
 		tween_lleno.tween_property(self, "modulate", Color.WHITE, 0.15)
+	
+	var mariposa = get_tree().get_first_node_in_group("mariposa")
+	if mariposa != null:
+		mariposa.mostrar_aviso("inventario")

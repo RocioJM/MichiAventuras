@@ -1,6 +1,7 @@
 class_name Enemies
 extends Node2D
 
+
 @onready var bocadillos = $Bocadillos
 @onready var timer_bocadillos = $TimerBocadillos
 
@@ -58,3 +59,19 @@ func _on_zona_deteccion_area_entered(area):
 
 func _on_zona_deteccion_area_exited(area):
 	en_alerta = false
+
+func advertir(jugador):
+	pass
+
+func atacar(jugador):
+	pass
+
+func reaccionar_ruido(posicion: Vector2):
+	pass
+
+
+func _on_zona_ataque_area_entered(area: Area2D):
+	var jugador = area.get_parent()
+
+	if jugador.is_in_group("player"):
+		atacar(jugador)

@@ -15,6 +15,14 @@ script = ExtResource("1_ht5g1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/ZonaDeteccion" unique_id=1008973787]
 
+[node name="ZonaAtaque" type="Area2D" parent="CharacterBody2D" unique_id=785831758]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/ZonaAtaque" unique_id=1943217108]
+
+[node name="ZonaRuido" type="Area2D" parent="CharacterBody2D" unique_id=637165981]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/ZonaRuido" unique_id=1599904711]
+
 [node name="Bocadillos" type="Sprite2D" parent="." unique_id=891184391]
 texture = SubResource("AtlasTexture_ht5g1")
 
@@ -22,4 +30,5 @@ texture = SubResource("AtlasTexture_ht5g1")
 
 [connection signal="area_entered" from="CharacterBody2D/ZonaDeteccion" to="." method="_on_zona_deteccion_area_entered"]
 [connection signal="area_exited" from="CharacterBody2D/ZonaDeteccion" to="." method="_on_zona_deteccion_area_exited"]
+[connection signal="area_entered" from="CharacterBody2D/ZonaAtaque" to="." method="_on_zona_ataque_area_entered"]
 [connection signal="timeout" from="TimerBocadillos" to="." method="_on_timer_bocadillos_timeout"]

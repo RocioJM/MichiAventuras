@@ -4,8 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/player/Michi_SpriteSheet_64.png" id="1_cyojo"]
 [ext_resource type="Texture2D" uid="uid://plkxjys8616i" path="res://assets/player/Michi_SpriteSheet_64_Acciones.png" id="2_gqjuk"]
 [ext_resource type="Texture2D" uid="uid://dgufjrculiv27" path="res://assets/player/Hoja de sprites_ gatitos pixel art grises con bandana roja.png" id="2_uiqp4"]
+[ext_resource type="PackedScene" uid="uid://cgl2hqifpyyf4" path="res://scenes/Colectibles/piedra.tscn" id="2_wwtew"]
+[ext_resource type="PackedScene" uid="uid://dibk7485p5hue" path="res://scenes/Colectibles/collectible.tscn" id="3_uxo23"]
 [ext_resource type="PackedScene" uid="uid://bl1a57ipwivyk" path="res://scenes/Player/panel_inventario.tscn" id="4_c4h5g"]
 [ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="5_hvfru"]
+[ext_resource type="Texture2D" uid="uid://jw6j4umrrhip" path="res://assets/circles.png" id="6_dl1wr"]
+[ext_resource type="Texture2D" uid="uid://d2yhhi362fy7y" path="res://assets/Mira.png" id="7_wwtew"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_23nhs"]
 atlas = ExtResource("2_uiqp4")
@@ -630,6 +634,8 @@ height = 56.0
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("1_1kbk7")
+piedra_scene = ExtResource("2_wwtew")
+collectible_scene = ExtResource("3_uxo23")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1247854554]
 scale = Vector2(1.5, 1.5)
@@ -644,13 +650,24 @@ visible = false
 scale = Vector2(0.06, 0.06)
 texture = SubResource("AtlasTexture_uufsd")
 
+[node name="LineaApuntado" type="Line2D" parent="." unique_id=27807749]
+visible = false
+z_index = 2
+texture_repeat = 2
+texture = ExtResource("6_dl1wr")
+texture_mode = 1
+
+[node name="Mira" type="Sprite2D" parent="LineaApuntado" unique_id=1730873179]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("7_wwtew")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1605541258]
 position = Vector2(3, 5)
 shape = SubResource("CapsuleShape2D_ipg72")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=152753749]
 collision_layer = 2
-collision_mask = 28
+collision_mask = 92
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1055163784]
 position = Vector2(3, 5)

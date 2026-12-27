@@ -19,3 +19,10 @@ func actualizar_barra_energia(valor: float):
 
 func _on_player_energia_cambiada(valor):
 	actualizar_barra_energia(valor)
+
+func actualizar_barra_vida(valor: float):
+	vida_progress_bar.value = valor
+
+
+func _on_player_vida_cambiada(valor):
+	actualizar_barra_vida(valor)
