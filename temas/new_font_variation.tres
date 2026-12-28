@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://ju60df22jff3"]
+
+[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="1_1gono"]
+
+[resource]
+base_font = ExtResource("1_1gono")
+spacing_glyph = 1

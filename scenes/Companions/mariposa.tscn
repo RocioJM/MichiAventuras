@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c8nukqdn0rf35" path="res://scripts/Companions/mariposa.gd" id="1_05gxw"]
 [ext_resource type="Texture2D" uid="uid://dtfryxeegbtfv" path="res://assets/Companions/Mariposa.png" id="1_dqa2e"]
 [ext_resource type="Texture2D" uid="uid://6fshim3i3q7o" path="res://assets/Companions/BocadillosMariposa.png" id="2_05gxw"]
-[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_ugvqr"]
+[ext_resource type="FontFile" uid="uid://bnlywwmbl6m3d" path="res://assets/fonts/MichiNube.ttf" id="4_ugvqr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ugvqr"]
 atlas = ExtResource("1_dqa2e")
@@ -233,15 +233,16 @@ region_enabled = true
 region_rect = Rect2(701.7778, 62.030426, 739.2166, 345.96997)
 
 [node name="TextoBocadillos" type="Label" parent="CanvasLayer/VentanaAviso/Bocadillos" unique_id=601495458]
-offset_left = -303.3333
-offset_top = 4.999998
-offset_right = -53.333313
-offset_bottom = 85.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = -296.6667
+offset_top = 11.666624
+offset_right = -46.666687
+offset_bottom = 91.666626
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0.23419572, 0.23419572, 0.23419572, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("4_ugvqr")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

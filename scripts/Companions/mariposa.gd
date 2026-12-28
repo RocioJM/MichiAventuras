@@ -26,7 +26,9 @@ func _ready():
 	var alto_nube = bocadillos.get_rect().size.y
 
 	texto_bocadillos.size = Vector2(ancho_nube * 0.7, alto_nube * 0.6)
-	texto_bocadillos.position = -texto_bocadillos.size / 2.0
+	texto_bocadillos.position = -texto_bocadillos.size / 2.0  
+	texto_bocadillos.position.x = texto_bocadillos.position.x + 10
+	texto_bocadillos.position.y = texto_bocadillos.position.y + 10
 
 
 func mostrar_aviso(tipo_aviso: String):
