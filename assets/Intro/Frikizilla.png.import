@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b51cmqhg601bl"
-path="res://.godot/imported/Rincón acogedor para descansar.png-88dbcc37c63c910c3dae48a58b1763cf.ctex"
+uid="uid://dnmmuouphhnj2"
+path="res://.godot/imported/Frikizilla.png-23a5cf312c4dc11917a5203876aec68e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/Rincón acogedor para descansar.png"
-dest_files=["res://.godot/imported/Rincón acogedor para descansar.png-88dbcc37c63c910c3dae48a58b1763cf.ctex"]
+source_file="res://assets/Intro/Frikizilla.png"
+dest_files=["res://.godot/imported/Frikizilla.png-23a5cf312c4dc11917a5203876aec68e.ctex"]
 
 [params]
 

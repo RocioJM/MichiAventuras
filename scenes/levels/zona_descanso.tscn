@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cy7bn4epun7mp"]
 
 [ext_resource type="Script" uid="uid://q0ktvhotwjip" path="res://scripts/Levels/zona_descanso.gd" id="1_0piiw"]
-[ext_resource type="Texture2D" uid="uid://b51cmqhg601bl" path="res://assets/tiles/Rincón acogedor para descansar.png" id="6_yxi1t"]
+[ext_resource type="Texture2D" uid="uid://cg8k0xqrhdjpy" path="res://assets/Rincón acogedor para descansar.png" id="6_yxi1t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sw6sh"]
 atlas = ExtResource("6_yxi1t")

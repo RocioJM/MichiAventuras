@@ -97,7 +97,16 @@ func _ready():
 
 func _physics_process(delta):
 	if interactuando:
-		velocity = Vector2.ZERO
+		# Impedimos el movimiento horizontal.
+		velocity.x = 0.0
+
+		# Permitimos que Michi aterrice.
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		else:
+			velocity.y = 0.0
+
+		move_and_slide()
 		return
 	
 	if descansando:
@@ -200,17 +209,23 @@ func InspeccionarAnimation():
 		for area: Area2D in $HurtBox.get_overlapping_areas():
 			var hurtbox: Node = area.get_parent()
 
-			# Comprobamos si es un refugio.
-			if area.is_in_group("refugios"):
-				area.interactuar(self) #Le pasamos al refugio una referencia al propio Michi, para que pueda consultar su inventario.
+			# Pasadizos
+			if area.is_in_group("pasadizos"):
+				area.interactuar(self)
 				return
 
+			# Refugios
+			if area.is_in_group("refugios"):
+				area.interactuar(self)
+				return
+
+			# Contenedores
 			if hurtbox.is_in_group("contenedores") and hurtbox.has_method("toggle_ver_contenido"):
 				hurtbox.call("toggle_ver_contenido")
 
+			# Objetos recogibles
 			elif hurtbox.is_in_group("collectibles") and hurtbox.has_method("recoger"):
 				hurtbox.call("recoger")
-
 		return
 
 func GolpearAnimation():
@@ -317,10 +332,8 @@ func utilizar_objeto():
 			pass
 		"manzana":
 			pass
-		"piedra":
+		"piedra", "lata":
 			lanzar_piedra()
-		"lata":
-			pass
 		"raspa":
 			pass
 
@@ -381,8 +394,8 @@ func EquipadoAnimation():
 		animated_sprite_2d.frame = 1
 		punto_equipamiento.position = Vector2(25, -12)
 	
-	# Si tenemos una piedra, activamos el apuntado.
-	if objeto_equipado == "piedra":
+	# Si tenemos una piedra o lata, activamos el apuntado.
+	if objeto_equipado in ["piedra", "lata"]:
 		actualizar_linea_apuntado()
 	else:
 		linea_apuntado.visible = false
@@ -444,7 +457,7 @@ func lanzar_piedra():
 	print("Escena lanzada: ", piedra_scene.resource_path)
 
 	var piedra = piedra_scene.instantiate()
-
+	piedra.tipo_objeto = objeto_equipado
 	get_parent().add_child(piedra)
 	piedra.global_position = inicio
 

@@ -21,6 +21,11 @@ var investigando: bool = false
 
 var atacando := false
 
+# Evita repetir el aviso de distracción fallida.
+var aviso_alerta_mostrado: bool = false
+# Evita repetir el aviso al ser descubierto.
+var aviso_descubierto_mostrado: bool = false
+
 # Posibles estados de comportamiento de Mordisquitos.
 enum Estado {
 	VIGILANDO,
@@ -206,22 +211,39 @@ func atacar(jugador):
 	else:
 		animated_sprite_2d.play("idle")
 
-# Busca piedras lanzadas que estén en reposo dentro de la zona de ruido.
+# Busca piedras o latas lanzadas que estén en reposo
+# dentro de la zona de ruido.
 func detectar_ruido():
 	for area in zona_ruido.get_overlapping_areas():
 
 		var objeto = area.get_parent()
 
-		# Ignoramos los objetos que no sean piedras lanzables.
+		# Ignoramos los objetos que no sean lanzables.
 		if not objeto is Piedra:
 			continue
 
-		# Comprobamos que la piedra ha sido lanzada y está quieta.
+		# Comprobamos que el objeto ha sido lanzado y está quieto.
 		if objeto.piedra_lanzada and objeto.sleeping:
 
-			# Evitamos reaccionar varias veces a la misma piedra.
+			# Damos el lanzamiento por procesado.
 			objeto.piedra_lanzada = false
+			print("[DEBUG] Ruido detectado. En alerta: ", en_alerta)
 
+			# Si Mordisquitos está viendo a Michi,
+			# no podemos distraerlo.
+			if en_alerta:
+
+				if not aviso_alerta_mostrado:
+					var mariposa = get_tree().get_first_node_in_group("mariposa")
+
+					if mariposa != null:
+						aviso_alerta_mostrado = true
+						mariposa.mostrar_aviso("mordisquitos_alerta")
+
+				print("[MORDISQUITOS] Distracción fallida: Michi está a la vista")
+				return
+
+			# Si no está en alerta, investiga normalmente.
 			reaccionar_ruido(objeto.global_position)
 			return
 
@@ -268,6 +290,13 @@ func cancelar_investigacion():
 	cuerpo.velocity.x = 0.0
 
 	print("[MORDISQUITOS] ¡He descubierto a Michi!")
+	# Avisamos al jugador de por qué ha fallado la distracción.
+	if not aviso_descubierto_mostrado:
+		var mariposa = get_tree().get_first_node_in_group("mariposa")
+
+		if mariposa != null:
+			aviso_descubierto_mostrado = true
+			mariposa.mostrar_aviso("mordisquitos_descubierto")
 
 	# Desactivamos temporalmente el bucle de alerta.
 	animated_sprite_2d.sprite_frames.set_animation_loop("alert", false)

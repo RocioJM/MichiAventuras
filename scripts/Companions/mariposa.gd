@@ -15,7 +15,18 @@ var frases = {
 	"mordisco" = "¡Auch! ¡Menudos dientes! No te acerques tanto.",
 	"vida_baja" = "¡Michi, estás muy débil! Busca un lugar donde descansar o algo de comer.",
 	"vida_agotada" = "¡Ánimo, Michi! ¡Todavía nos queda mucho por descubrir!",
-	"refugio_cerrado" = "Necesitas una llave para acceder a este refugio."
+	"refugio_cerrado" = "Necesitas una llave para acceder a este refugio.",
+	"mordisquitos_alerta" = "¡Michi! Mientras Mordisquitos te esté viendo, no podrás distraerlo. Aléjate un poco e inténtalo de nuevo.",
+	"mordisquitos_descubierto" = "¡Oh, no! Mordisquitos te ha descubierto. Intenta lanzar el objeto lejos de ti para que vaya en la dirección contraria.",
+}
+
+# Duración habitual de los avisos.
+const DURACION_AVISO = 3.0
+
+# Duraciones especiales para mensajes más largos.
+const DURACIONES_ESPECIALES = {
+	"mordisquitos_alerta": 7.0,
+	"mordisquitos_descubierto": 8.0
 }
 
 func _ready():
@@ -61,7 +72,12 @@ func mostrar_aviso(tipo_aviso: String):
 
 	# Revolotea mientras leemos el mensaje.
 	animated_sprite_2d.play("idle")
-	await get_tree().create_timer(3.0).timeout
+
+	# Obtenemos la duración personalizada del aviso.
+	# Si no tiene una duración especial, usamos la habitual.
+	var duracion: float = DURACIONES_ESPECIALES.get(tipo_aviso, DURACION_AVISO)
+
+	await get_tree().create_timer(duracion).timeout
 
 	# Oculta el mensaje y desaparece.
 	bocadillos.hide()

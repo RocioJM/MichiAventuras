@@ -100,6 +100,7 @@ soltar_objeto={
 2d_physics/layer_7="Collectibles"
 2d_physics/layer_8="Enemies"
 2d_physics/layer_9="Refugio"
+2d_physics/layer_10="Pasadizos"
 
 [physics]
 
