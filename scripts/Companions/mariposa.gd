@@ -14,7 +14,8 @@ var frases = {
 	"caida" = "¡Cuidado, Michi! Si caes desde demasiado alto, podrías hacerte daño.",
 	"mordisco" = "¡Auch! ¡Menudos dientes! No te acerques tanto.",
 	"vida_baja" = "¡Michi, estás muy débil! Busca un lugar donde descansar o algo de comer.",
-	"vida_agotada" = "¡Ánimo, Michi! ¡Todavía nos queda mucho por descubrir!"
+	"vida_agotada" = "¡Ánimo, Michi! ¡Todavía nos queda mucho por descubrir!",
+	"refugio_cerrado" = "Necesitas una llave para acceder a este refugio."
 }
 
 func _ready():

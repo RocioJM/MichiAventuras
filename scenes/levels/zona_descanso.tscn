@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cy7bn4epun7mp"]
+
+[ext_resource type="Script" uid="uid://q0ktvhotwjip" path="res://scripts/Levels/zona_descanso.gd" id="1_0piiw"]
+[ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/player/Michi_SpriteSheet_64.png" id="1_2w2lu"]
+[ext_resource type="Texture2D" uid="uid://dtfryxeegbtfv" path="res://assets/Companions/Mariposa.png" id="2_u1wx0"]
+[ext_resource type="Texture2D" uid="uid://6fshim3i3q7o" path="res://assets/Companions/BocadillosMariposa.png" id="3_0piiw"]
+[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_u1wx0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uufsd"]
+atlas = ExtResource("1_2w2lu")
+region = Rect2(8.947433, 7.125965, 46.18422, 52.715324)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4vce"]
+atlas = ExtResource("2_u1wx0")
+region = Rect2(1617.1777, 67.453735, 273.63647, 188.18188)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqi2i"]
+atlas = ExtResource("3_0piiw")
+region = Rect2(707.54034, 66.06143, 730.5861, 349.7341)
+
+[node name="ZonaDescanso" type="Control" unique_id=191889818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0piiw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=522407726]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Michi" type="TextureRect" parent="." unique_id=323351618]
+layout_mode = 0
+offset_left = 871.0
+offset_top = 626.0
+offset_right = 1087.0
+offset_bottom = 870.1739
+texture = SubResource("AtlasTexture_uufsd")
+
+[node name="Mariposa" type="TextureRect" parent="." unique_id=1207482669]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 296.0
+offset_right = 612.0
+offset_bottom = 484.0
+texture = SubResource("AtlasTexture_v4vce")
+
+[node name="Bocadillo" type="TextureRect" parent="." unique_id=1037856706]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 212.0
+offset_right = 1605.0
+offset_bottom = 561.0
+texture = SubResource("AtlasTexture_yqi2i")
+
+[node name="Label" type="Label" parent="." unique_id=363211989]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 861.0
+offset_top = 339.0
+offset_right = 1494.0
+offset_bottom = 455.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_u1wx0")
+theme_override_font_sizes/font_size = 39
+text = "Aquí descansarás hasta que te recuperes."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

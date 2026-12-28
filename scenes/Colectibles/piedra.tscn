@@ -15,9 +15,11 @@ radius = 8.062258
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfjoo"]
 radius = 37.61981
 
-[node name="Piedra" type="RigidBody2D" unique_id=1854877104 groups=["piedra"]]
+[node name="Piedra" type="RigidBody2D" unique_id=1854877104 groups=["collectibles", "piedra"]]
 collision_layer = 64
 continuous_cd = 2
+linear_damp = 0.5
+angular_damp = 3.0
 script = ExtResource("1_t7mtu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=119476156]

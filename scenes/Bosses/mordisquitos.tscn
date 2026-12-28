@@ -260,24 +260,27 @@ region = Rect2(796.00006, 815.00006, 726.0684, 197.4668)
 [node name="Mordisquitos" unique_id=2112896638 instance=ExtResource("1_h4rjh")]
 script = ExtResource("2_ksds3")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="0" unique_id=1770980676]
+[node name="CharacterBody2D" parent="." index="0" unique_id=387627633]
+collision_layer = 128
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" index="0" unique_id=1770980676]
 sprite_frames = SubResource("SpriteFrames_uufsd")
-animation = &"BocadoIzq"
+animation = &"alert"
 autoplay = "idle"
 
-[node name="CollisionShape2D" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="1" unique_id=1508095781]
+[node name="CollisionShape2D" parent="CharacterBody2D" index="1" unique_id=1508095781]
 position = Vector2(-6, 8)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5www4")
 
-[node name="CollisionWalk" type="CollisionShape2D" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="2" unique_id=556365527]
+[node name="CollisionWalk" type="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=556365527]
 visible = false
-position = Vector2(8, -13.999999)
+position = Vector2(8, -45)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5www4")
 disabled = true
 
-[node name="ZonaDeteccion" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="3" unique_id=565570527]
+[node name="ZonaDeteccion" parent="CharacterBody2D" index="3" unique_id=565570527]
 collision_layer = 32
 collision_mask = 2
 
@@ -285,7 +288,7 @@ collision_mask = 2
 position = Vector2(0, -250.5)
 shape = SubResource("RectangleShape2D_ht5g1")
 
-[node name="ZonaAtaque" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="4" unique_id=785831758]
+[node name="ZonaAtaque" parent="CharacterBody2D" index="4" unique_id=785831758]
 collision_layer = 0
 collision_mask = 2
 
@@ -293,7 +296,7 @@ collision_mask = 2
 position = Vector2(-2.5, -20.5)
 shape = SubResource("RectangleShape2D_mbbup")
 
-[node name="ZonaRuido" parent="CharacterBody2D" parent_id_path=PackedInt32Array(387627633) index="5" unique_id=637165981]
+[node name="ZonaRuido" parent="CharacterBody2D" index="5" unique_id=637165981]
 collision_layer = 0
 collision_mask = 64
 

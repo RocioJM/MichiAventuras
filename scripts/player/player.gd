@@ -7,6 +7,7 @@ const HUD = preload("res://assets/inventario/Tira de iconos pixel art de objetos
 
 @export var piedra_scene: PackedScene
 @export var collectible_scene: PackedScene
+@export var zona_descanso_scene: PackedScene
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var collision_shape_2d = $CollisionShape2D
@@ -18,6 +19,7 @@ const HUD = preload("res://assets/inventario/Tira de iconos pixel art de objetos
 @onready var posicion_inicial: Vector2 = global_position
 
 var reapareciendo: bool = false
+var descansando: bool = false
 
 const SPEED = 300.0
 const SPEED_RUN = 400.0
@@ -83,6 +85,8 @@ const TIEMPO_INVULNERABILIDAD = 2.0
 
 var aviso_mordisco_mostrado: bool = false
 
+var interactuando: bool = false
+
 func _ready():
 	panel_inventario.objeto_seleccionado.connect(_on_objeto_seleccionado)
 	panel_inventario.objeto_soltado.connect(soltar_objeto)
@@ -92,6 +96,14 @@ func _ready():
 	
 
 func _physics_process(delta):
+	if interactuando:
+		velocity = Vector2.ZERO
+		return
+	
+	if descansando:
+		velocity = Vector2.ZERO
+		return
+	
 	if reapareciendo:
 		velocity = Vector2.ZERO
 		return
@@ -184,13 +196,21 @@ func update_animations():
 func InspeccionarAnimation():
 	if Input.is_action_just_pressed("inspeccionar"):
 		animated_sprite_2d.play("inspeccionar")
+
 		for area: Area2D in $HurtBox.get_overlapping_areas():
 			var hurtbox: Node = area.get_parent()
 
+			# Comprobamos si es un refugio.
+			if area.is_in_group("refugios"):
+				area.interactuar(self) #Le pasamos al refugio una referencia al propio Michi, para que pueda consultar su inventario.
+				return
+
 			if hurtbox.is_in_group("contenedores") and hurtbox.has_method("toggle_ver_contenido"):
 				hurtbox.call("toggle_ver_contenido")
+
 			elif hurtbox.is_in_group("collectibles") and hurtbox.has_method("recoger"):
 				hurtbox.call("recoger")
+
 		return
 
 func GolpearAnimation():
@@ -459,6 +479,10 @@ func soltar_objeto(indice: int):
 # Permite utilizar el objeto equipado mediante el clic izquierdo.
 # Bloquea estas acciones durante la reaparición.
 func _unhandled_input(event):
+	if interactuando:
+		return
+	if descansando:
+		return
 	if reapareciendo:
 		return
 	if event is InputEventMouseButton:
@@ -633,6 +657,63 @@ func aplicar_knockback(posicion_atacante: Vector2):
 	velocity.y = FUERZA_KNOCKBACK_Y
 
 	tiempo_knockback = DURACION_KNOCKBACK
+
+# Inicia la secuencia de descanso de Michi.
+func descansar():
+	if descansando or reapareciendo:
+		return
+
+	if zona_descanso_scene == null:
+		return
+
+	# Bloqueamos al jugador.
+	descansando = true
+	corriendo = false
+	velocity = Vector2.ZERO
+
+	# Cerramos el inventario.
+	panel_inventario.visible = false
+
+	# Dejamos a Michi en reposo.
+	animated_sprite_2d.play("idle_down")
+
+	# Creamos la pantalla de descanso.
+	var pantalla = zona_descanso_scene.instantiate()
+	var ui_layer = get_node("../UI_Layer")
+
+	# Conectamos la señal de recuperación.
+	pantalla.descanso_finalizado.connect(recuperar_descanso)
+
+	ui_layer.add_child(pantalla)
+
+	# Esperamos hasta que desaparezca la pantalla.
+	await pantalla.tree_exited
+
+	# Devolvemos el control al jugador.
+	descansando = false
+
+# Recupera completamente la vida y energía.
+func recuperar_descanso():
+	recuperar_vida(MAX_VIDA)
+
+	energia = MAX_ENERGIA
+	agotado = false
+
+	energia_cambiada.emit(energia)
+
+	print("[PLAYER] Vida y energía recuperadas")
+
+# Elimina una unidad del objeto indicado del inventario.
+func consumir_objeto(objeto: String) -> bool:
+	var indice = inventario.find(objeto)
+
+	if indice == -1:
+		return false
+
+	inventario.remove_at(indice)
+	panel_inventario.actualizar_inventario()
+
+	return true
 
 #func _input(event):
 	#if event is InputEventMouseButton:

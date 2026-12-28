@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dtlltxgvvcne4" path="res://scenes/Colectibles/contenedor.tscn" id="4_oc4kc"]
 [ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/tiles/piezasUrbanasV2.png" id="5_6761a"]
 [ext_resource type="PackedScene" uid="uid://dw6bdle40j5kt" path="res://scenes/Colectibles/caja.tscn" id="5_sk5k4"]
+[ext_resource type="PackedScene" uid="uid://cm5mx07sbdai3" path="res://scenes/levels/refugio.tscn" id="7_dga24"]
 [ext_resource type="PackedScene" uid="uid://bfp3ox5g31tqq" path="res://scenes/Bosses/mordisquitos.tscn" id="8_s8va5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8va5"]
@@ -20,6 +21,9 @@ size = Vector2(115, 1111)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oc4kc"]
 size = Vector2(5072, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wko10"]
+size = Vector2(131, 151)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
 size = Vector2(341.5, 21.5)
@@ -330,17 +334,7 @@ texture = ExtResource("3_nsrm0")
 region_enabled = true
 region_rect = Rect2(1011, 570, 224, 157)
 
-[node name="Refugio" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="1" unique_id=1249753768]
-position = Vector2(3980, 512)
-
-[node name="Sprite" type="Sprite2D" parent="Objetos/Refugio" index="0" unique_id=1737711587]
-position = Vector2(0, -76.05)
-scale = Vector2(0.65, 0.65)
-texture = ExtResource("3_nsrm0")
-region_enabled = true
-region_rect = Rect2(330, 766, 150, 234)
-
-[node name="Farolas" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="2" unique_id=547418206]
+[node name="Farolas" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="1" unique_id=547418206]
 position = Vector2(2590, 896)
 
 [node name="Sprite" type="Sprite2D" parent="Objetos/Farolas" index="0" unique_id=1671898424]
@@ -350,7 +344,7 @@ texture = ExtResource("3_nsrm0")
 region_enabled = true
 region_rect = Rect2(86, 788, 154, 192)
 
-[node name="Contenedores" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="3" unique_id=1646651068]
+[node name="Contenedores" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="2" unique_id=1646651068]
 
 [node name="Contenedor1" parent="Objetos/Contenedores" index="0" unique_id=342350273 instance=ExtResource("4_oc4kc")]
 position = Vector2(619, 845.99994)
@@ -383,10 +377,33 @@ position = Vector2(1330, 512)
 position = Vector2(2110, 448)
 
 [node name="Caja4" parent="Objetos/Cajas" parent_id_path=PackedInt32Array(691791423) index="4" unique_id=1801882519 instance=ExtResource("5_sk5k4")]
-position = Vector2(2790, 896)
+position = Vector2(2966, 896)
 
 [node name="Caja5" parent="Objetos/Cajas" parent_id_path=PackedInt32Array(691791423) index="5" unique_id=39628616 instance=ExtResource("5_sk5k4")]
 position = Vector2(3360, 640)
+
+[node name="Caja7" parent="Objetos/Cajas" parent_id_path=PackedInt32Array(691791423) index="6" unique_id=258575414 instance=ExtResource("5_sk5k4")]
+position = Vector2(3169, 769)
+
+[node name="Refugio" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="5" unique_id=308973577 instance=ExtResource("7_dga24")]
+
+[node name="CollisionShape2D" parent="Objetos/Refugio" index="0" unique_id=1221188247]
+position = Vector2(3981.5, 436.5)
+shape = SubResource("RectangleShape2D_wko10")
+
+[node name="Sprite2D" parent="Objetos/Refugio" index="1" unique_id=430361194]
+position = Vector2(3980.0002, 436.00003)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_nsrm0")
+region_enabled = true
+region_rect = Rect2(330, 766, 150, 234)
+
+[node name="PanelSugerencia" parent="Objetos/Refugio" index="2" unique_id=2009153095]
+position = Vector2(3975.2751, 460.125)
+scale = Vector2(0.25635564, 0.25635564)
+
+[node name="Llave" parent="Objetos/Refugio" index="3" unique_id=95713162]
+position = Vector2(3975, 445.99997)
 
 [node name="Sprite2D" type="Sprite2D" parent="Puente" parent_id_path=PackedInt32Array(1918708960) index="0" unique_id=509097822]
 position = Vector2(1598.1136, 496.375)
@@ -418,3 +435,5 @@ shape = SubResource("RectangleShape2D_uufsd")
 [node name="Mordisquitos" parent="." index="7" unique_id=2112896638 instance=ExtResource("8_s8va5")]
 position = Vector2(2383.0002, 863)
 scale = Vector2(0.35, 0.35)
+
+[editable path="Objetos/Refugio"]

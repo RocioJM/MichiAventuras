@@ -98,6 +98,8 @@ soltar_objeto={
 2d_physics/layer_5="Contenedores"
 2d_physics/layer_6="ZonaDeteccion"
 2d_physics/layer_7="Collectibles"
+2d_physics/layer_8="Enemies"
+2d_physics/layer_9="Refugio"
 
 [physics]
 

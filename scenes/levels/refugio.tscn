@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cm5mx07sbdai3"]
+
+[ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="1_64k31"]
+[ext_resource type="Script" uid="uid://b8qawarv61dal" path="res://scripts/Levels/refugio.gd" id="1_dat4c"]
+[ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="2_dat4c"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="4_3chtq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uufsd"]
+atlas = ExtResource("4_3chtq")
+region = Rect2(86.074356, 196.83273, 385.17084, 382.31778)
+
+[node name="Refugio" type="Area2D" unique_id=308973577 groups=["refugios"]]
+collision_layer = 256
+collision_mask = 2
+script = ExtResource("1_dat4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1221188247]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=430361194]
+
+[node name="PanelSugerencia" type="Sprite2D" parent="." unique_id=2009153095]
+visible = false
+position = Vector2(-29, -27.000004)
+scale = Vector2(0.33898303, 0.33898306)
+texture = ExtResource("1_64k31")
+region_enabled = true
+region_rect = Rect2(1165.2001, 142.80013, 124.29993, 118.80003)
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="PanelSugerencia" unique_id=630138164]
+offset_left = -35.44998
+offset_top = -32.449997
+offset_right = 32.399994
+offset_bottom = 26.549988
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_dat4c")
+theme_override_font_sizes/font_size = 50
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Llave" type="Sprite2D" parent="." unique_id=95713162]
+visible = false
+z_index = 5
+scale = Vector2(0.07, 0.07)
+texture = SubResource("AtlasTexture_uufsd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

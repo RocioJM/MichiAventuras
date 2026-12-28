@@ -38,9 +38,9 @@ func _on_zona_recogida_body_exited(body):
 		jugador_cerca = false
 
 func recoger():
-	#print("[COLLECTIBLE] Intentando recoger: ", tipo_objeto)
-	#print("Sleeping: ", sleeping)
-	#print("Jugador cerca: ", jugador_cerca)
+	print("[COLLECTIBLE] Intentando recoger: ", tipo_objeto)
+	print("[COLLECTIBLE] Sleeping: ", sleeping)
+	print("[COLLECTIBLE] Jugador cerca: ", jugador_cerca)
 	if not sleeping or not jugador_cerca:
 		return
 
