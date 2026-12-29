@@ -5,8 +5,8 @@ const MENU := "res://scenes/main/main.tscn"
 const MAPAS := [
 	["El callejón de las Goteras", "res://scenes/environments/environment.tscn"],
 	["Las alcantarillas", "res://scenes/levels/level_2.tscn"],
-	["El desguace municipal", ""],
-	["El parque botánico", ""],
+	["El desguace municipal", "res://scenes/levels/level_3.tscn"],
+	["El parque botánico", "res://scenes/levels/level_4.tscn"],
 	["La casona olvidada", ""],
 	["Los tejados del campanario", ""]
 ]
@@ -38,6 +38,10 @@ func al_cambiar():
 	var actual := get_tree().current_scene
 	if actual and actual.scene_file_path == MAPAS[1][1]:
 		actual.connect("nivel_superado",terminar_segundo,CONNECT_ONE_SHOT)
+	elif actual and actual.scene_file_path == MAPAS[2][1]:
+		actual.connect("nivel_superado",terminar_tercero,CONNECT_ONE_SHOT)
+	elif actual and actual.scene_file_path == MAPAS[3][1]:
+		actual.connect("nivel_superado",terminar_cuarto,CONNECT_ONE_SHOT)
 
 func guardar():
 	var cfg := ConfigFile.new()
@@ -62,6 +66,14 @@ func completar(numero: int):
 
 func terminar_segundo():
 	completar(2)
+	call_deferred("jugar",2)
+
+func terminar_tercero():
+	completar(3)
+	call_deferred("jugar",3)
+
+func terminar_cuarto():
+	completar(4)
 	felicitacion = true
 	call_deferred("volver",true)
 
@@ -91,7 +103,7 @@ func _unhandled_input(event):
 	if not event.is_action_pressed("ui_cancel") or is_instance_valid(pausa):
 		return
 	var escena := get_tree().current_scene
-	if not escena or not escena.scene_file_path in [MAPAS[0][1], MAPAS[1][1]]:
+	if not escena or not escena.scene_file_path in [MAPAS[0][1], MAPAS[1][1], MAPAS[2][1], MAPAS[3][1]]:
 		return
 	var p = escena.get_node_or_null("Player")
 	if not p or p.interactuando or p.descansando or p.reapareciendo or p.objeto_equipado != "":

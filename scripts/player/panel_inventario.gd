@@ -33,6 +33,17 @@ func _ready():
 		var hueco = grid_container.get_child(i) as TextureRect
 
 		hueco.texture = hueco.texture.duplicate()
+		var icono = TextureRect.new()
+		icono.name = "Icono"
+		icono.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icono.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icono.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hueco.add_child(icono)
+		icono.set_anchors_preset(Control.PRESET_FULL_RECT)
+		icono.offset_left = 24
+		icono.offset_right = -24
+		icono.offset_top = 24
+		icono.offset_bottom = -24
 
 		hueco.mouse_filter = Control.MOUSE_FILTER_STOP
 		hueco.gui_input.connect(_on_hueco_gui_input.bind(i))
@@ -46,10 +57,9 @@ func actualizar_inventario():
 		var hueco = grid_container.get_child(i) as TextureRect
 		var atlasText = hueco.texture as AtlasTexture
 		
-		if i < inventario.size():
-			atlasText.region = regiones[inventario[i]]
-		else:
-			atlasText.region = regiones["vacio"]
+		var tipo = inventario[i] if i < inventario.size() else "vacio"
+		atlasText.region = regiones.get(tipo, regiones["vacio"])
+		hueco.get_node("Icono").texture = Collectible.icono(tipo, get_tree().current_scene)
 
 func _on_hueco_gui_input(event, indice):
 	if event is InputEventMouseButton and event.pressed:

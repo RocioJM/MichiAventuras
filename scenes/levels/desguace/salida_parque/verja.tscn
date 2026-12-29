@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Levels/desguace/salida_parque/verja.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Level3/salida_parque/acceso.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/Level3/salida_parque/verja_cerrada.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/Level3/salida_parque/verja_derribada.png" id="4"]
+
+[sub_resource type="RectangleShape2D" id="muro"]
+size = Vector2(192, 230)
+[sub_resource type="RectangleShape2D" id="paso"]
+size = Vector2(105, 130)
+
+[node name="Verja" type="Node2D"]
+script = ExtResource("1")
+[node name="Parque" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0,-184)
+scale = Vector2(0.3137255,0.3121289)
+texture = ExtResource("2")
+[node name="Panel" type="Sprite2D" parent="."]
+z_index = -1
+scale = Vector2(0.152767,0.213382)
+offset = Vector2(0,-540.5)
+texture = ExtResource("3")
+[node name="Restos" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(0,-15)
+scale = Vector2(0.1043,0.10453)
+texture = ExtResource("4")
+[node name="Bloqueo" type="StaticBody2D" parent="."]
+[node name="Forma" type="CollisionShape2D" parent="Bloqueo"]
+position = Vector2(0,-115)
+shape = SubResource("muro")
+[node name="Paso" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+[node name="Forma" type="CollisionShape2D" parent="Paso"]
+disabled = true
+position = Vector2(0,-65)
+shape = SubResource("paso")
+[connection signal="body_entered" from="Paso" to="." method="_al_entrar"]

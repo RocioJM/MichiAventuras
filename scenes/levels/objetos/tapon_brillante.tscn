@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Colectibles/collectible.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Level4/objetos/tapon_brillante.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="forma"]
+radius = 14.0
+
+[node name="tapon_brillante" instance=ExtResource("1")]
+tipo_objeto = "tapon_brillante"
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("forma")
+

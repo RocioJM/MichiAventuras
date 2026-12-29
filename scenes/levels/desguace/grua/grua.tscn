@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/columna.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/columna.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/rail.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/cable.png" id="cable"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/motor.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/electroiman.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/Level3/grua/viga_azul.png" id="6"]
+
+[sub_resource type="RectangleShape2D" id="plataforma"]
+size = Vector2(452, 40)
+
+[node name="Grua" type="Node2D"]
+
+
+[node name="SoporteIzq" type="Sprite2D" parent="."]
+position = Vector2(-370, 305)
+scale = Vector2(0.4020100502512563, 0.4021813224267212)
+texture = ExtResource("1")
+
+[node name="SoporteDer" type="Sprite2D" parent="."]
+position = Vector2(370, 305)
+scale = Vector2(0.4020100502512563, 0.4021813224267212)
+texture = ExtResource("2")
+
+[node name="Rail" type="Sprite2D" parent="."]
+position = Vector2(0, 50.5)
+scale = Vector2(0.582365003417635, 0.5804597701149425)
+texture = ExtResource("3")
+
+[node name="Carro" type="Node2D" parent="."]
+
+
+[node name="Cable" type="Sprite2D" parent="Carro"]
+position = Vector2(-5, 151)
+scale = Vector2(0.3125, 0.3125)
+texture_repeat = 2
+texture = ExtResource("cable")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 640)
+
+[node name="Motor" type="Sprite2D" parent="Carro"]
+position = Vector2(0, 92.5)
+scale = Vector2(0.22075055187637968, 0.2203125)
+texture = ExtResource("4")
+
+[node name="Elevador" type="Node2D" parent="Carro"]
+position = Vector2(0, 326)
+
+[node name="Electroiman" type="Sprite2D" parent="Carro/Elevador"]
+position = Vector2(0, 52)
+scale = Vector2(0.176033934252386, 0.17687074829931973)
+texture = ExtResource("5")
+
+[node name="Viga" type="AnimatableBody2D" parent="Carro/Elevador"]
+position = Vector2(0, 118)
+
+[node name="Acero" type="Sprite2D" parent="Carro/Elevador/Viga"]
+position = Vector2(0, 0)
+scale = Vector2(0.31211498973305957, 0.31343283582089554)
+texture = ExtResource("6")
+
+[node name="Colision" type="CollisionShape2D" parent="Carro/Elevador/Viga"]
+shape = SubResource("plataforma")
+one_way_collision = true

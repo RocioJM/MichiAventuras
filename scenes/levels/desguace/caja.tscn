@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/Levels/desguace/caja.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Level3/objetos/caja.png" id="2"]
+[sub_resource type="RectangleShape2D" id="zona"]
+size = Vector2(122,100)
+[node name="Caja" type="Sprite2D" groups=["cajas"]]
+texture = ExtResource("2")
+scale = Vector2(0.18,0.18)
+script = ExtResource("1")
+[node name="Alcance" type="Area2D" parent="."]
+scale = Vector2(5.55556,5.55556)
+collision_layer = 8
+collision_mask = 2
+[node name="Forma" type="CollisionShape2D" parent="Alcance"]
+shape = SubResource("zona")
+

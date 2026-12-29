@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level4/estanque/koi_rojo.png" id="1"]
+[ext_resource type="Script" path="res://scripts/Levels/estanque/nadar.gd" id="2"]
+
+[node name="koi_rojo" type="Sprite2D"]
+texture = ExtResource("1")
+scale = Vector2(0.16, 0.16)
+script = ExtResource("2")
+

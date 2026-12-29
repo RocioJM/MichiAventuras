@@ -1,7 +1,7 @@
 class_name Collectible
 extends RigidBody2D
 
-@export_enum("llave", "manzana", "piedra", "lata", "raspa")
+@export_enum("llave", "manzana", "piedra", "lata", "raspa", "hueso", "aceitera", "cascabel", "tapon_brillante", "bayas", "pluma_azul")
 var tipo_objeto: String = "piedra"
 
 @onready var panel_sugerencia = $PanelSugerencia
@@ -11,6 +11,20 @@ var jugador_cerca: bool = false
 const HUD = preload("res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png")
 
 @onready var sprite_2d = $Sprite2D
+
+const ICONOS = {
+	"cascabel": preload("res://assets/Level4/objetos/cascabel.png"),
+	"tapon_brillante": preload("res://assets/Level4/objetos/tapon_brillante.png"),
+	"bayas": preload("res://assets/Level4/objetos/bayas.png"),
+	"pluma_azul": preload("res://assets/Level4/objetos/pluma_azul.png"),
+	"hueso": preload("res://assets/Level3/objetos/hueso.png"),
+	"aceitera": preload("res://assets/Level3/objetos/aceitera.png")
+}
+
+static func icono(tipo: String, nivel: Node) -> Texture2D:
+	if tipo == "lata" and nivel != null and nivel.is_in_group("desguace"):
+		return preload("res://assets/Level3/objetos/lata_abollada.png")
+	return ICONOS.get(tipo)
 
 var objetos_sueltos = {
 	"llave": Rect2(94.0, 203.649, 358.82, 357.351),
@@ -56,6 +70,10 @@ func recoger():
 
 
 func actualizar_textura():
+	var imagen = icono(tipo_objeto, get_tree().current_scene)
+	if imagen:
+		sprite_2d.texture = imagen
+		return
 	if not objetos_sueltos.has(tipo_objeto):
 		return
 

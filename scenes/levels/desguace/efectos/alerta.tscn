@@ -1,0 +1,51 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/Level3/efectos/alerta.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("1")
+region = Rect2(0,0,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("1")
+region = Rect2(256,0,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("1")
+region = Rect2(512,0,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("1")
+region = Rect2(768,0,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("1")
+region = Rect2(0,256,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("1")
+region = Rect2(256,256,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("1")
+region = Rect2(512,256,256,256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("1")
+region = Rect2(768,256,256,256)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("f0")},{"duration": 1.0, "texture": SubResource("f1")},{"duration": 1.0, "texture": SubResource("f2")},{"duration": 1.0, "texture": SubResource("f3")},{"duration": 1.0, "texture": SubResource("f4")},{"duration": 1.0, "texture": SubResource("f5")},{"duration": 1.0, "texture": SubResource("f6")},{"duration": 1.0, "texture": SubResource("f7")}], "loop": false, "name": &"alerta", "speed": 12.0}]
+[node name="alerta" type="AnimatedSprite2D"]
+sprite_frames = SubResource("frames")
+animation = &"alerta"
+autoplay = "alerta"
+scale = Vector2(0.5,0.5)
+[connection signal="animation_finished" from="." to="." method="queue_free"]

@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal objeto_lanzado(proyectil: RigidBody2D)
 signal energia_cambiada(valor: float)
 signal vida_cambiada(valor: float)
 
@@ -332,7 +333,7 @@ func utilizar_objeto():
 			pass
 		"manzana":
 			pass
-		"piedra", "lata":
+		"piedra", "lata", "hueso":
 			lanzar_piedra()
 		"raspa":
 			pass
@@ -348,7 +349,7 @@ func _on_animation_finished():
 		EquipadoAnimation()
 
 		# La manzana se consume automáticamente al equiparla.
-		if objeto_equipado == "manzana":
+		if objeto_equipado in ["manzana", "bayas"]:
 			comer_manzana()
 
 # Consume una manzana y recupera vida.
@@ -395,7 +396,7 @@ func EquipadoAnimation():
 		punto_equipamiento.position = Vector2(25, -12)
 	
 	# Si tenemos una piedra o lata, activamos el apuntado.
-	if objeto_equipado in ["piedra", "lata"]:
+	if objeto_equipado in ["piedra", "lata", "hueso"]:
 		actualizar_linea_apuntado()
 	else:
 		linea_apuntado.visible = false
@@ -410,6 +411,11 @@ func desequipar_objeto():
 	animated_sprite_2d.play("idle_down")
 
 func mostrar_objeto_equipado():
+	var imagen = Collectible.icono(objeto_equipado, get_tree().current_scene)
+	if imagen:
+		spr_objeto_equipado.texture = imagen
+		spr_objeto_equipado.visible = true
+		return
 	if not objetos_sueltos.has(objeto_equipado):
 		return
 
@@ -445,12 +451,11 @@ func actualizar_linea_apuntado():
 	mira.global_position = destino
 	linea_apuntado.visible = true
 
-func lanzar_piedra():
+func lanzar_piedra(destino: Vector2 = get_global_mouse_position()):
 	if piedra_scene == null:
 		return
 
 	var inicio = spr_objeto_equipado.global_position
-	var destino = get_global_mouse_position()
 
 	var velocidad = calcular_velocidad_lanzamiento(inicio, destino)
 
@@ -462,6 +467,7 @@ func lanzar_piedra():
 	piedra.global_position = inicio
 
 	piedra.lanzar(velocidad)
+	objeto_lanzado.emit(piedra)
 	
 	inventario.remove_at(indice_equipado)
 	panel_inventario.actualizar_inventario()

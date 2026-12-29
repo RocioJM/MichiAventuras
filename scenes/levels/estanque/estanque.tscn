@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level4/estanque/lecho.png" id="1"]
+[ext_resource type="Script" path="res://scripts/Levels/estanque/estanque.gd" id="2"]
+[ext_resource type="Shader" path="res://scripts/Levels/estanque/agua.gdshader" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/estanque/koi_rojo.tscn" id="koi_rojo"]
+[ext_resource type="PackedScene" path="res://scenes/levels/estanque/koi_dorado.tscn" id="koi_dorado"]
+[ext_resource type="PackedScene" path="res://scenes/levels/estanque/nenufar.tscn" id="nenufar"]
+[ext_resource type="PackedScene" path="res://scenes/levels/estanque/nenufar_flor.tscn" id="nenufar_flor"]
+
+[sub_resource type="ShaderMaterial" id="agua"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[node name="Estanque" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Agua" type="ColorRect" parent="."]
+material = SubResource("agua")
+z_index = -2
+offset_top = -15.0
+offset_right = 1024.0
+offset_bottom = 305.0
+mouse_filter = 2
+
+[node name="Lecho" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(512, 165)
+scale = Vector2(0.57723, 0.3623)
+texture = ExtResource("1")
+modulate = Color(0.66,0.87,0.94,1)
+
+[node name="Rojo" parent="." instance=ExtResource("koi_rojo")]
+position = Vector2(493, 98)
+
+[node name="Dorado" parent="." instance=ExtResource("koi_dorado")]
+position = Vector2(546, 165)
+radio = Vector2(302, 26)
+periodo = 19.0
+fase = 2.5
+
+[node name="Hoja0" parent="." instance=ExtResource("nenufar")]
+position = Vector2(125, -13)
+fase = 0.0
+
+[node name="Hoja1" parent="." instance=ExtResource("nenufar_flor")]
+position = Vector2(380, -13)
+fase = 1.5
+
+[node name="Hoja2" parent="." instance=ExtResource("nenufar")]
+position = Vector2(637, -13)
+fase = 3.0
+
+[node name="Hoja3" parent="." instance=ExtResource("nenufar_flor")]
+position = Vector2(896, -13)
+fase = 4.5
+

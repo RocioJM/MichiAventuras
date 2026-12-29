@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Levels/desguace/mecanismos_rufus/mecanismo.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/placa.png" id="Placa"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/engranaje.png" id="Engranaje"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/pinon.png" id="Pinon"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/grillete_cerrado.png" id="Cerrado"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/grillete_abierto.png" id="Abierto"]
+[ext_resource type="Texture2D" path="res://assets/Level3/mecanismos_rufus/pasador.png" id="Pasador"]
+
+[node name="Mecanismo" type="Node2D"]
+script = ExtResource("logic")
+
+[node name="Placa" type="Sprite2D" parent="."]
+position = Vector2(0,-70)
+scale = Vector2(0.4,0.4)
+texture = ExtResource("Placa")
+
+[node name="Engranaje" type="Sprite2D" parent="."]
+position = Vector2(-24,-69)
+scale = Vector2(0.227,0.227)
+texture = ExtResource("Engranaje")
+
+[node name="Pinon" type="Sprite2D" parent="."]
+position = Vector2(51,-69)
+scale = Vector2(0.21,0.21)
+texture = ExtResource("Pinon")
+
+[node name="Cerrado" type="Sprite2D" parent="."]
+position = Vector2(0,-20)
+scale = Vector2(0.126,0.126)
+texture = ExtResource("Cerrado")
+
+[node name="Abierto" type="Sprite2D" parent="."]
+position = Vector2(0,-20)
+scale = Vector2(0.126,0.126)
+texture = ExtResource("Abierto")
+visible = false
+
+[node name="Pasador" type="Sprite2D" parent="."]
+position = Vector2(0,-4)
+scale = Vector2(0.126,0.126)
+texture = ExtResource("Pasador")
+visible = false
+
+[node name="Cadena" type="Line2D" parent="."]
+width = 16.0
+texture_mode = 1
+texture_repeat = 2
+z_index = 1

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level3/alcantarilla/salida_abierta.png" id="7"]
+
+[node name="Salida" type="Node2D"]
+
+
+[node name="Alcantarilla" type="Sprite2D" parent="."]
+position = Vector2(0, -60)
+scale = Vector2(0.14308943089430895, 0.14332247557003258)
+texture = ExtResource("7")
+
+[node name="Aparicion" type="Marker2D" parent="."]
+position = Vector2(16, -24)

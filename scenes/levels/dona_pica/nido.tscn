@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level4/dona_pica/nido.png" id="1"]
+[ext_resource type="Script" path="res://scripts/Bosses/dona_pica/nido.gd" id="2"]
+
+[node name="Nido" type="Node2D"]
+script = ExtResource("2")
+z_index = 1
+
+[node name="Ramas" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, 4.8)
+texture = ExtResource("1")
+scale = Vector2(0.24, 0.24)
+
+[node name="Posadero" type="Marker2D" parent="."]
+position = Vector2(0, -46)
+

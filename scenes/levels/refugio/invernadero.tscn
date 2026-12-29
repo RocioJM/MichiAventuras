@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/refugio.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/Level4/refugio/invernadero.png" id="2_img"]
+
+[sub_resource type="RectangleShape2D" id="zona"]
+size = Vector2(94, 110)
+
+[node name="RefugioParque" instance=ExtResource("1_base")]
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -55)
+shape = SubResource("zona")
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -157.56)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("2_img")
+z_index = -1
+
+[node name="PanelSugerencia" parent="." index="2"]
+position = Vector2(0, -118)
+z_index = 5
+
+[node name="Llave" parent="." index="3"]
+position = Vector2(0, -65)
+
+

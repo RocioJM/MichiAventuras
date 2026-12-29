@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/levels/desguace/rufus/rufus.tscn" id="r"]
+[ext_resource type="PackedScene" path="res://scenes/levels/desguace/mecanismos_rufus/mecanismo.tscn" id="m"]
+[ext_resource type="Script" path="res://scripts/Levels/desguace/rufus/muestra.gd" id="s"]
+
+[node name="Muestra" type="Node2D"]
+script = ExtResource("s")
+
+[node name="Camara" type="Camera2D" parent="."]
+position = Vector2(0,-135)
+
+[node name="Mecanismo" parent="." instance=ExtResource("m")]
+position = Vector2(254,0)
+
+[node name="Rufus" parent="." instance=ExtResource("r")]
+position = Vector2(-55,0)

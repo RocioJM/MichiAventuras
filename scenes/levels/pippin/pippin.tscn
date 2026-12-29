@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/Level4/pippin/pippin.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/Companions/pippin.gd" id="2"]
+
+[node name="Pippin" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1")
+animation = &"reposo"
+autoplay = "reposo"
+scale = Vector2(0.16, 0.16)
+offset = Vector2(0, -140)
+
