@@ -1,6 +1,8 @@
 extends Area2D
 
 @export var destino: Marker2D
+## Si se asigna una escena, esta salida cambia de nivel.
+@export var escena_destino: PackedScene
 @export var obstaculo: Node2D
 
 @onready var panel_sugerencia = $PanelSugerencia
@@ -29,7 +31,7 @@ func _on_area_exited(area: Area2D):
 func interactuar(jugador):
 	if esta_bloqueado():
 		return
-	if not jugador_cerca or not is_instance_valid(destino):
+	if not jugador_cerca or (escena_destino == null and not is_instance_valid(destino)):
 		return
 
 	if jugador.interactuando:
@@ -45,8 +47,29 @@ func interactuar(jugador):
 	# Obtenemos nuestro sistema de efectos de pantalla.
 	var efectos = jugador.get_node("../UI_Layer/EfectosPantalla")
 
+	var proteccion_anterior: bool = jugador.invulnerable
+	if escena_destino != null:
+		jugador.invulnerable = true
+
 	# Cerramos los ojos.
 	await efectos.fundir_a_negro(0.4)
+
+	if escena_destino != null:
+		var arbol := get_tree()
+		var progreso = arbol.root.get_node_or_null("Progreso")
+		var salida_del_primero: bool = progreso != null and arbol.current_scene.scene_file_path == progreso.MAPAS[0][1] and escena_destino.resource_path == progreso.MAPAS[1][1]
+		var resultado := arbol.change_scene_to_packed(escena_destino)
+		if resultado == OK:
+			if salida_del_primero:
+				progreso.completar(1)
+			# Este pasadizo desaparece al cambiar de escena.
+			arbol.scene_changed.connect(_mostrar_llegada.bind(arbol), CONNECT_ONE_SHOT)
+			return
+		jugador.invulnerable = proteccion_anterior
+		push_error("No se pudo abrir " + escena_destino.resource_path)
+		await efectos.quitar_fundido(0.4)
+		jugador.interactuando = false
+		return
 
 	# Teletransportamos a Michi.
 	jugador.global_position = destino.global_position
@@ -70,3 +93,9 @@ func interactuar(jugador):
 
 func esta_bloqueado() -> bool:
 	return is_instance_valid(obstaculo)
+
+static func _mostrar_llegada(arbol: SceneTree) -> void:
+	var efectos = arbol.current_scene.get_node_or_null("UI_Layer/EfectosPantalla")
+	if efectos != null:
+		efectos.fundido_negro.modulate.a = 1.0
+		efectos.quitar_fundido(0.4)

@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal energia_cambiada(valor: float)
 signal vida_cambiada(valor: float)
 
-const HUD = preload("res://assets/inventario/Tira de iconos pixel art de objetos.png")
+const HUD = preload("res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png")
 
 @export var piedra_scene: PackedScene
 @export var collectible_scene: PackedScene

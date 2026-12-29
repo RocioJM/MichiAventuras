@@ -8,7 +8,7 @@ var tipo_objeto: String = "piedra"
 
 var jugador_cerca: bool = false
 
-const HUD = preload("res://assets/inventario/Tira de iconos pixel art de objetos.png")
+const HUD = preload("res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png")
 
 @onready var sprite_2d = $Sprite2D
 

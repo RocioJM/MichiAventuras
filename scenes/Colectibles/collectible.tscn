@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dibk7485p5hue"]
 
 [ext_resource type="Script" uid="uid://6klqogdfq34y" path="res://scripts/Collectibles/collectible.gd" id="1_x252v"]
-[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="2_omb20"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png" id="2_omb20"]
 [ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="3_qiih2"]
 [ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_cnwoh"]
 

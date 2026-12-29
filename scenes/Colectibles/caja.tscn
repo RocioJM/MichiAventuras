@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw6bdle40j5kt"]
 
 [ext_resource type="Script" uid="uid://dhbcy7bctm2y" path="res://scripts/Collectibles/caja.gd" id="1_51s5l"]
-[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/tiles/piezas_urbanas_concepto_v1.png" id="1_e1uwq"]
+[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/Level1/tiles/piezas_urbanas_concepto_v1.png" id="1_e1uwq"]
 [ext_resource type="PackedScene" uid="uid://ddewjulvaskpg" path="res://particles/explosion.tscn" id="2_fkr5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_51s5l"]

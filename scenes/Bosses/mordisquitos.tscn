@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dhqmqavemx531" path="res://scenes/Bosses/enemies.tscn" id="1_h4rjh"]
 [ext_resource type="Script" uid="uid://47ifc6on4ff1" path="res://scenes/Bosses/mordisquitos.gd" id="2_ksds3"]
-[ext_resource type="Texture2D" uid="uid://biqgaikfyhdiv" path="res://assets/bosses/Mordisquitos/MordisquitosBocado.png" id="3_e45rt"]
-[ext_resource type="Texture2D" uid="uid://ct7y0yxpeo0qy" path="res://assets/bosses/Mordisquitos/Hoja de sprites de rata pixelada.png" id="3_sgdoe"]
-[ext_resource type="Texture2D" uid="uid://j24kywesmj3d" path="res://assets/bosses/Mordisquitos/Burbujas de diálogo del jefe rata пера.png" id="4_c0ckw"]
+[ext_resource type="Texture2D" uid="uid://biqgaikfyhdiv" path="res://assets/Level1/bosses/Mordisquitos/MordisquitosBocado.png" id="3_e45rt"]
+[ext_resource type="Texture2D" uid="uid://ct7y0yxpeo0qy" path="res://assets/Level1/bosses/Mordisquitos/Hoja de sprites de rata pixelada.png" id="3_sgdoe"]
+[ext_resource type="Texture2D" uid="uid://j24kywesmj3d" path="res://assets/Level1/bosses/Mordisquitos/Burbujas de diálogo del jefe rata пера.png" id="4_c0ckw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5www4"]
 atlas = ExtResource("3_e45rt")

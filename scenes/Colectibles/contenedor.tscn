@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtlltxgvvcne4"]
 
 [ext_resource type="Script" uid="uid://b4d306f5m4kpb" path="res://scripts/Collectibles/contenedor.gd" id="1_uwn1s"]
-[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/tiles/piezasUrbanasV2.png" id="1_x4jmc"]
+[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/Level1/tiles/piezasUrbanasV2.png" id="1_x4jmc"]
 [ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="3_33spw"]
 [ext_resource type="PackedScene" uid="uid://bl1a57ipwivyk" path="res://scenes/Player/panel_inventario.tscn" id="3_x24mm"]
 [ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_x24mm"]

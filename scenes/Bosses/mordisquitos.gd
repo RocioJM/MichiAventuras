@@ -1,6 +1,6 @@
 extends "res://scripts/Bosses/enemies.gd"
 
-const HUD = preload("res://assets/bosses/Mordisquitos/Burbujas de diálogo del jefe rata пера.png")
+const HUD = preload("res://assets/Level1/bosses/Mordisquitos/Burbujas de diálogo del jefe rata пера.png")
 @onready var animated_sprite_2d = $CharacterBody2D/AnimatedSprite2D
 @onready var collision_idle = $CharacterBody2D/CollisionShape2D
 @onready var collision_walk = $CharacterBody2D/CollisionWalk

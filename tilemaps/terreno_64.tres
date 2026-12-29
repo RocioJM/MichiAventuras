@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3]
 
-[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/tiles/terreno_64.svg" id="1_o5vjt"]
+[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/Level1/tiles/terreno_64.svg" id="1_o5vjt"]
 
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xs5ot"]

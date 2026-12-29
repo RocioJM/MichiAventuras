@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgl2hqifpyyf4"]
 
-[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="1_kwrb7"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png" id="1_kwrb7"]
 [ext_resource type="Script" uid="uid://cvkcbwsxxdh62" path="res://scripts/Collectibles/piedra.gd" id="1_t7mtu"]
 [ext_resource type="Texture2D" uid="uid://33204n833el" path="res://assets/HUD.png" id="3_ew8do"]
 [ext_resource type="FontFile" uid="uid://cwrmlvad1oiex" path="res://assets/fonts/MichiPixel.ttf" id="4_n775i"]

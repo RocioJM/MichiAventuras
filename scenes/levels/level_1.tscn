@@ -1,16 +1,18 @@
 [gd_scene format=4 uid="uid://cfxuavofptncb"]
 
 [ext_resource type="PackedScene" uid="uid://c6h3w3jqatgr6" path="res://scenes/levels/levels.tscn" id="1_ksju7"]
-[ext_resource type="Texture2D" uid="uid://cx0fjecrw7u7b" path="res://assets/fondo_ciudad_repetible_v2.png" id="2_6iamk"]
-[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/tiles/piezas_urbanas_concepto_v1.png" id="3_nsrm0"]
+[ext_resource type="Texture2D" uid="uid://cx0fjecrw7u7b" path="res://assets/Level1/fondo_ciudad_repetible_v2.png" id="2_6iamk"]
+[ext_resource type="Texture2D" uid="uid://1yy33dfgntae" path="res://assets/Level1/tiles/piezas_urbanas_concepto_v1.png" id="3_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://xm2ve5wu64ga" path="res://scenes/Colectibles/escalera.tscn" id="4_6761a"]
 [ext_resource type="PackedScene" uid="uid://dtlltxgvvcne4" path="res://scenes/Colectibles/contenedor.tscn" id="4_oc4kc"]
-[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/tiles/piezasUrbanasV2.png" id="5_6761a"]
+[ext_resource type="Texture2D" uid="uid://d4gy18ghkfsq7" path="res://assets/Level1/tiles/piezasUrbanasV2.png" id="5_6761a"]
 [ext_resource type="PackedScene" uid="uid://dw6bdle40j5kt" path="res://scenes/Colectibles/caja.tscn" id="5_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://72h0x1qwrsx1" path="res://scenes/levels/pasadizo.tscn" id="6_excbq"]
 [ext_resource type="PackedScene" uid="uid://cm5mx07sbdai3" path="res://scenes/levels/refugio.tscn" id="7_dga24"]
-[ext_resource type="Texture2D" uid="uid://dnjjoqe1c4b8g" path="res://assets/tiles/Tres entradas pixel art_ piedra, túnel y alcantarilla.png" id="7_iav0o"]
+[ext_resource type="Texture2D" uid="uid://dnjjoqe1c4b8g" path="res://assets/Level1/tiles/Tres entradas pixel art_ piedra, túnel y alcantarilla.png" id="7_iav0o"]
 [ext_resource type="PackedScene" uid="uid://bfp3ox5g31tqq" path="res://scenes/Bosses/mordisquitos.tscn" id="8_s8va5"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_2.tscn" id="nivel_2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8va5"]
 size = Vector2(127, 1120)
@@ -339,9 +341,9 @@ tile_map_data = PackedByteArray("AAAIAAwAAAACAAAAAAAJAAwAAAACAAAAAAAKAAwAAAACAAA
 [node name="Alcantarillas" type="Node2D" parent="Objetos" parent_id_path=PackedInt32Array(802944342) index="0" unique_id=1897248595]
 position = Vector2(2380, 920)
 
-[node name="Alcantarilla" parent="Objetos/Alcantarillas" index="0" unique_id=1854970093 node_paths=PackedStringArray("destino") instance=ExtResource("6_excbq")]
+[node name="Alcantarilla" parent="Objetos/Alcantarillas" index="0" unique_id=1854970093 instance=ExtResource("6_excbq")]
 position = Vector2(-2380, -920)
-destino = NodePath("../../../InicioMapa")
+escena_destino = ExtResource("nivel_2")
 
 [node name="CollisionShape2D" parent="Objetos/Alcantarillas/Alcantarilla" index="0" unique_id=2016203330]
 position = Vector2(2379.5, 857)
@@ -513,9 +515,6 @@ shape = SubResource("RectangleShape2D_uufsd")
 [node name="Mordisquitos" parent="." index="7" unique_id=2112896638 instance=ExtResource("8_s8va5")]
 position = Vector2(2383.0002, 863)
 scale = Vector2(0.35, 0.35)
-
-[node name="InicioMapa" type="Marker2D" parent="." index="8" unique_id=1691285232]
-position = Vector2(150, 858)
 
 [editable path="Objetos/Alcantarillas/Alcantarilla"]
 [editable path="Objetos/Portales/PasadizoInferior"]

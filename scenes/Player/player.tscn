@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bfosxppqlot7k"]
 
 [ext_resource type="Script" uid="uid://pmmruraoj1il" path="res://scripts/player/player.gd" id="1_1kbk7"]
-[ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/player/Michi_SpriteSheet_64.png" id="1_cyojo"]
-[ext_resource type="Texture2D" uid="uid://plkxjys8616i" path="res://assets/player/Michi_SpriteSheet_64_Acciones.png" id="2_gqjuk"]
-[ext_resource type="Texture2D" uid="uid://dgufjrculiv27" path="res://assets/player/Hoja de sprites_ gatitos pixel art grises con bandana roja.png" id="2_uiqp4"]
+[ext_resource type="Texture2D" uid="uid://cg2pibnc77pyl" path="res://assets/Level1/player/Michi_SpriteSheet_64.png" id="1_cyojo"]
+[ext_resource type="Texture2D" uid="uid://plkxjys8616i" path="res://assets/Level1/player/Michi_SpriteSheet_64_Acciones.png" id="2_gqjuk"]
+[ext_resource type="Texture2D" uid="uid://dgufjrculiv27" path="res://assets/Level1/player/Hoja de sprites_ gatitos pixel art grises con bandana roja.png" id="2_uiqp4"]
 [ext_resource type="PackedScene" uid="uid://cgl2hqifpyyf4" path="res://scenes/Colectibles/piedra.tscn" id="2_wwtew"]
 [ext_resource type="PackedScene" uid="uid://dibk7485p5hue" path="res://scenes/Colectibles/collectible.tscn" id="3_uxo23"]
 [ext_resource type="PackedScene" uid="uid://bl1a57ipwivyk" path="res://scenes/Player/panel_inventario.tscn" id="4_c4h5g"]
 [ext_resource type="PackedScene" uid="uid://cy7bn4epun7mp" path="res://scenes/levels/zona_descanso.tscn" id="4_n7rn1"]
-[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/inventario/Tira de iconos pixel art de objetos.png" id="5_hvfru"]
+[ext_resource type="Texture2D" uid="uid://caiw8vtsrbsww" path="res://assets/Level1/inventario/Tira de iconos pixel art de objetos.png" id="5_hvfru"]
 [ext_resource type="Texture2D" uid="uid://jw6j4umrrhip" path="res://assets/circles.png" id="6_dl1wr"]
 [ext_resource type="Texture2D" uid="uid://d2yhhi362fy7y" path="res://assets/Mira.png" id="7_wwtew"]
 

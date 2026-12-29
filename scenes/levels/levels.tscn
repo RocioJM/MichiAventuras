@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6h3w3jqatgr6"]
 
 [ext_resource type="Script" uid="uid://dwnq5kwgjgoqu" path="res://scripts/Levels/levels.gd" id="1_1pm3m"]
-[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/tiles/terreno_64.svg" id="3_mqt7b"]
+[ext_resource type="Texture2D" uid="uid://cdltxk23khevl" path="res://assets/Level1/tiles/terreno_64.svg" id="3_mqt7b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uufsd"]
 size = Vector2(127, 1120)

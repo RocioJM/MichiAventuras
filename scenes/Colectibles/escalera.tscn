@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xm2ve5wu64ga"]
 
-[ext_resource type="Texture2D" uid="uid://dcxjvrxvbsmhg" path="res://assets/escaleras.png" id="1_iadac"]
+[ext_resource type="Texture2D" uid="uid://dcxjvrxvbsmhg" path="res://assets/Level1/escaleras.png" id="1_iadac"]
 [ext_resource type="Script" uid="uid://dq3fl1a5aek0f" path="res://scripts/Collectibles/escalera.gd" id="1_shx17"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shx17"]
