@@ -169,13 +169,15 @@ func mostrar(destino):
 			if Progreso.superados>0:
 				letra("%d de %d mapas superados" % [Progreso.superados,Progreso.MAPAS.size()],940,905,800,58,32,CREMA,9)
 		"pausa":
-			panel(560,113,800,854)
-			letra("Pausa",560,148,800,130,82,ORO)
-			boton("Seguir jugando",660,320,600,94,Progreso.cerrar_pausa,true)
-			boton("Controles",660,437,600,90,mostrar.bind("controles"))
-			boton("Opciones",660,551,600,90,mostrar.bind("opciones"))
-			boton("Volver a los mapas",660,665,600,90,Progreso.volver.bind(true))
-			letra("Al salir, volverás al inicio del mapa.",570,794,780,76,29)
+			panel(560,70,800,940)
+			letra("Pausa",560,99,800,115,74,ORO)
+			boton("Seguir jugando",660,242,600,94,Progreso.cerrar_pausa,true)
+			boton("Controles",660,358,600,88,mostrar.bind("controles"))
+			boton("Opciones",660,468,600,88,mostrar.bind("opciones"))
+			boton("Volver a los mapas",660,578,600,88,Progreso.volver.bind(true))
+			boton("Menú principal",660,688,600,88,Progreso.volver.bind(false))
+			letra("Conservarás los mapas superados.",570,814,780,60,30,MENTA)
+			letra("Si sales, este mapa se reiniciará.",570,876,780,60,30)
 		"mapas":
 			mapas()
 		"opciones":
@@ -184,14 +186,18 @@ func mostrar(destino):
 			for i in 2:
 				var bus=["Musica","Efectos"][i]
 				var nombre=["Música","Efectos de sonido"][i]
-				var b=boton("",946,385+138*i,750,106,alternar.bind(bus,nombre),false,37)
+				var b=boton("",946,355+120*i,750,106,alternar.bind(bus,nombre),false,37)
 				b.name=bus
 				b.text=nombre+"   ·   "+("Sí" if Progreso.sonido[bus] else "No")
-			boton("Volver",1111,716,420,90,volver,true)
+			if not OS.has_feature("mobile"):
+				boton("Controles táctiles   ·   "+("Sí" if Progreso.tactil else "No"),946,603,750,92,cambiar_tactil,false,35)
+			boton("Volver",1111,737,420,90,volver,true)
 		"controles":
 			panel(685,55,1140,970)
 			letra("Controles",685,80,1140,110,64,ORO)
 			var filas=[["A / D  o  flechas","Moverse"],["W / S  o  flechas","Subir o bajar escaleras"],["Espacio","Saltar"],["Mayús","Correr"],["E","Interactuar o recoger"],["Q / Clic izquierdo","Golpear"],["I","Abrir el inventario"],["Clic izquierdo","Elegir o usar un objeto"],["Clic derecho","Soltar un objeto"],["Esc","Pausa, cancelar o volver"]]
+			if Progreso.tactil:
+				filas=[["Joystick","Moverse y subir escaleras"],["Hasta el borde","Correr"],["A","Saltar"],["B","Golpear"],["X","Interactuar o recoger"],["Mochila","Abrir o cerrar inventario"],["Toque / pulsación larga","Usar o soltar un objeto"],["Arrastrar y soltar","Apuntar y lanzar"],["Cruz superior","Guardar objeto equipado"],["Pausa","Pausar el juego"]]
 			for i in filas.size():
 				letra(filas[i][0],717,202+65*i,440,59,32,MENTA)
 				letra(filas[i][1],1180,202+65*i,590,59,32).horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
@@ -200,6 +206,11 @@ func mostrar(destino):
 		letra("No se pudo guardar en este equipo",480,1013,960,56,30,CREMA,9)
 	if primero:
 		primero.grab_focus()
+
+func cambiar_tactil():
+	Progreso.tactil=not Progreso.tactil
+	Progreso.guardar()
+	mostrar("opciones")
 
 func alternar(bus,nombre):
 	Progreso.alternar(bus)

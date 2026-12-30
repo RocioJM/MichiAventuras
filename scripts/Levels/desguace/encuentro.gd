@@ -93,6 +93,7 @@ func avanzar(delta,p) -> String:
             if area.get_parent().is_in_group("collectibles"): return "E   ·   Recoger"
         objeto = null
         cebo = "eco"
+        Progreso.audio_juego.sonar("maullido")
         fx("eco",Vector2(8080,770))
         distraer(8080)
         indicar("engranajes")
@@ -119,6 +120,7 @@ func avanzar(delta,p) -> String:
                 sentido = 1 if x>perro.position.x else -1
                 fx("alerta",perro.position+Vector2(0,-244))
                 accion("ladrar",0.79)
+                Progreso.audio_juego.sonar("ladridos")
         "alerta","ladrar":
             if reloj<=0:
                 accion("rascar_suelo",1.12)

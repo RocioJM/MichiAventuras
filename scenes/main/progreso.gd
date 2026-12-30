@@ -11,9 +11,11 @@ const MAPAS := [
 	["La casona olvidada", "res://scenes/levels/level_5.tscn"],
 	["Los tejados del campanario", "res://scenes/levels/level_6.tscn"]
 ]
+var audio_juego = preload("res://scenes/main/audio_juego.gd").new()
 var superados := 0
 var sonido := {"Musica": true, "Efectos": true}
 var error_guardado := false
+var tactil := OS.has_feature("mobile")
 var intro_vista := false
 var abrir_mapas := false
 var felicitacion := false
@@ -24,6 +26,7 @@ func _ready():
 	var cfg := ConfigFile.new()
 	var resultado := cfg.load(ARCHIVO)
 	error_guardado = resultado != OK and resultado != ERR_FILE_NOT_FOUND
+	tactil = OS.has_feature("mobile") or cfg.get_value("controles","tactil_pc",false)==true
 	var cantidad = cfg.get_value("partida","superados",0)
 	if cantidad is int:
 		superados = clampi(cantidad,0,MAPAS.size())
@@ -33,10 +36,26 @@ func _ready():
 			AudioServer.set_bus_name(AudioServer.bus_count-1,bus)
 		sonido[bus] = cfg.get_value("audio",bus,true) == true
 		aplicar_audio(bus)
+	add_child(audio_juego)
 	get_tree().scene_changed.connect(al_cambiar)
 
 func al_cambiar():
 	var actual := get_tree().current_scene
+	var numero := 0
+	for i in MAPAS.size():
+		if actual and actual.scene_file_path == MAPAS[i][1]:
+			numero = i+1
+			break
+	audio_juego.mapa(numero)
+	if numero > 0 and actual.get_node_or_null("Player"):
+		if tactil:
+			actual.add_child(load("res://scenes/UI/HUD_Movil.tscn").instantiate())
+		else:
+			var capa := CanvasLayer.new()
+			capa.name = "PausaPC"
+			capa.layer = 70
+			actual.add_child(capa)
+			capa.add_child(preload("res://scenes/UI/boton_pausa.gd").new())
 	if actual and actual.scene_file_path == MAPAS[1][1]:
 		actual.connect("nivel_superado",terminar_segundo,CONNECT_ONE_SHOT)
 	elif actual and actual.scene_file_path == MAPAS[2][1]:
@@ -51,6 +70,8 @@ func guardar():
 	cfg.set_value("partida","superados",superados)
 	for bus in sonido:
 		cfg.set_value("audio",bus,sonido[bus])
+	if not OS.has_feature("mobile"):
+		cfg.set_value("controles","tactil_pc",tactil)
 	error_guardado = cfg.save(ARCHIVO) != OK
 	if error_guardado:
 		push_warning("No se pudo guardar el progreso local.")
@@ -81,8 +102,8 @@ func terminar_cuarto():
 
 func terminar_quinto():
 	completar(5)
-	felicitacion = true
-	call_deferred("volver",true)
+	felicitacion = false
+	call_deferred("jugar",5)
 
 func disponible(i: int) -> bool:
 	return i >= 0 and i < MAPAS.size() and i <= superados and MAPAS[i][1] != ""
@@ -114,13 +135,18 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled()
 		call_deferred("volver", true)
 		return
+	pausar_partida()
+
+func pausar_partida(desde_boton := false):
+	if is_instance_valid(pausa): return
+	var escena=get_tree().current_scene
 	if not escena or not escena.scene_file_path in [MAPAS[0][1], MAPAS[1][1], MAPAS[2][1], MAPAS[3][1], MAPAS[4][1], MAPAS[5][1]]:
 		return
 	var p = escena.get_node_or_null("Player")
-	if not p or p.interactuando or p.descansando or p.reapareciendo or p.objeto_equipado != "":
+	if not p or p.interactuando or p.descansando or p.reapareciendo or (not desde_boton and p.objeto_equipado != ""):
 		return
 	get_viewport().set_input_as_handled()
-	if p.panel_inventario.visible:
+	if not desde_boton and p.panel_inventario.visible:
 		p.panel_inventario.hide()
 		return
 	pausa = CanvasLayer.new()
@@ -131,3 +157,7 @@ func _unhandled_input(event):
 	var panel = load(MENU).instantiate()
 	panel.en_pausa = true
 	pausa.add_child(panel)
+
+func texto_movil(t:String) -> String:
+	if not tactil: return t
+	return t.replace("Clic izquierdo   ·   Lanzar","Apunta y suelta para lanzar").replace("con Esc","con la cruz").replace("Esc cancela","La cruz cancela").replace("con A y D","con el joystick").replace("con Espacio","con A").replace("Pulsa I y haz clic en el hueso","Abre la mochila y toca el hueso").replace("Pulsa I y suelta algo con el clic derecho","Mantén pulsado un objeto de la mochila para soltarlo").replace("Pulsa I y suelta algo con el botón derecho","Mantén pulsado un objeto de la mochila").replace("haz clic para lanzar","suelta para lanzar").replace("con I.","tocando su icono.").replace("I para hacer sitio","Abre la mochila").replace("I   ·","Mochila   ·").replace("Q   ·","B   ·").replace("E   ·","X   ·").replace("con Q","con B").replace("con E","con X").replace("pulsa E","pulsa X").replace("Pulsa E","Pulsa X").replace("usa E","usa X")

@@ -92,7 +92,6 @@ func _ready():
 	panel_inventario.objeto_seleccionado.connect(_on_objeto_seleccionado)
 	panel_inventario.objeto_soltado.connect(soltar_objeto)
 	animated_sprite_2d.animation_finished.connect(_on_animation_finished)
-	animated_sprite_2d.animation_changed.connect(_on_animation_changed)
 	spr_objeto_equipado.texture = spr_objeto_equipado.texture.duplicate()
 	
 
@@ -151,6 +150,7 @@ func _physics_process(delta):
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		Progreso.audio_juego.sonar("salto")
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -206,6 +206,7 @@ func update_animations():
 func InspeccionarAnimation():
 	if Input.is_action_just_pressed("inspeccionar"):
 		animated_sprite_2d.play("inspeccionar")
+		Progreso.audio_juego.sonar("inspeccionar")
 
 		for area: Area2D in $HurtBox.get_overlapping_areas():
 			var hurtbox: Node = area.get_parent()
@@ -232,6 +233,7 @@ func InspeccionarAnimation():
 func GolpearAnimation():
 	if Input.is_action_just_pressed("golpear"):
 		animated_sprite_2d.play("golpear")
+		Progreso.audio_juego.sonar("golpear")
 		for area: Area2D in $HurtBox.get_overlapping_areas():
 			var caja: Node = area.get_parent()
 
@@ -379,16 +381,15 @@ func comer_manzana():
 	# Ocultamos la manzana y volvemos a idle.
 	desequipar_objeto()
 
-func _on_animation_changed():
-	if animated_sprite_2d.animation in [&"equipar", &"objeto_equipado"]:
-		animated_sprite_2d.scale = Vector2(0.26, 0.26)
-		animated_sprite_2d.position = Vector2(0, -10)
-	else:
-		animated_sprite_2d.scale = Vector2(1.5, 1.5)
-		animated_sprite_2d.position = Vector2(0, 0)
+var puntero_tactil = null
+
+func destino_apuntado() -> Vector2:
+	if puntero_tactil!=null:
+		return get_canvas_transform().affine_inverse()*puntero_tactil
+	return get_global_mouse_position()
 
 func EquipadoAnimation():
-	if get_global_mouse_position().x < global_position.x:
+	if destino_apuntado().x < global_position.x:
 		animated_sprite_2d.frame = 0
 		punto_equipamiento.position = Vector2(-25, -12)
 	else:
@@ -434,7 +435,7 @@ func calcular_velocidad_lanzamiento(inicio: Vector2, destino: Vector2) -> Vector
 
 func actualizar_linea_apuntado():
 	var inicio = spr_objeto_equipado.global_position
-	var destino = get_global_mouse_position()
+	var destino = destino_apuntado()
 	var gravedad = get_gravity()
 
 	var velocidad = calcular_velocidad_lanzamiento(inicio, destino)
@@ -521,6 +522,7 @@ func recibir_daño(tipo_daño: String, posicion_atacante: Vector2 = Vector2.ZERO
 		return
 
 	vida -= daños[tipo_daño]
+	Progreso.audio_juego.sonar("dano")
 	vida = clampf(vida, 0.0, MAX_VIDA)
 
 	vida_cambiada.emit(vida)
@@ -562,8 +564,10 @@ func recibir_daño(tipo_daño: String, posicion_atacante: Vector2 = Vector2.ZERO
 
 
 func recuperar_vida(cantidad: float):
-	vida += cantidad
-	vida = clampf(vida, 0.0, MAX_VIDA)
+	var anterior := vida
+	vida = clampf(vida + cantidad, 0.0, MAX_VIDA)
+	if vida > anterior:
+		Progreso.audio_juego.sonar("curacion")
 
 	vida_cambiada.emit(vida)
 	comprobar_vida()

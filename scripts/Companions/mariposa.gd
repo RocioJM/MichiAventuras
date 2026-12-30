@@ -66,7 +66,7 @@ func pista_actual(clave: String):
 	if not frases.has(clave): return
 	avisos_pendientes.clear()
 	if mostrando_aviso and animated_sprite_2d.animation != &"desaparecer":
-		texto_bocadillos.text = frases[clave]
+		texto_bocadillos.text = Progreso.texto_movil(frases[clave])
 		lectura = DURACIONES_ESPECIALES.get(clave, DURACION_AVISO)
 	else:
 		mostrar_aviso(clave)
@@ -84,7 +84,7 @@ func mostrar_aviso(tipo_aviso: String):
 	mostrando_aviso = true
 	lectura = DURACIONES_ESPECIALES.get(tipo_aviso, DURACION_AVISO)
 
-	texto_bocadillos.text = frases[tipo_aviso]
+	texto_bocadillos.text = Progreso.texto_movil(frases[tipo_aviso])
 	print("[MARIPOSA] ", frases[tipo_aviso])
 
 	ventana_aviso.show()

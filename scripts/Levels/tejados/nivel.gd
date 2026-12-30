@@ -141,6 +141,7 @@ func terminar():
     fase=Fase.FINAL
     Progreso.felicitacion=false
     Progreso.completar(6)
+    Progreso.audio_juego.mapa(0)
     p.interactuando=true
     p.velocity=Vector2.ZERO
     p.panel_inventario.hide()
