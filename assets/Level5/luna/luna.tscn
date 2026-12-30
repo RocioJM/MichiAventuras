@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/Level5/luna/luna.tres" id="1_crrs7"]
+
+[node name="Luna" type="AnimatedSprite2D" unique_id=890339626]
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("1_crrs7")
+animation = &"reposo"
+autoplay = "reposo"
+offset = Vector2(0, -203)

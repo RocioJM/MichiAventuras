@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level5/luna/luna.png" id="1_mvr4d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkwoj"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g7qq"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg63t"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qs8p"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtbfg"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlhla"]
+atlas = ExtResource("1_mvr4d")
+region = Rect2(0, 512, 512, 512)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkwoj")
+}],
+"loop": 0,
+"name": &"dormir",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 19.0,
+"texture": SubResource("AtlasTexture_0g7qq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg63t")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qs8p")
+}],
+"loop": 0,
+"name": &"saltar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g7qq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtbfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g7qq")
+}],
+"loop": 0,
+"name": &"saludar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlhla")
+}],
+"loop": 0,
+"name": &"sigilo",
+"speed": 6.0
+}]

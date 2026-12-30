@@ -210,7 +210,7 @@ func mapas():
 	panel(600,42,1240,996)
 	letra("Elige un mapa",600,70,1240,108,66,ORO)
 	var nota="%d de %d mapas superados" % [Progreso.superados,Progreso.MAPAS.size()]
-	if Progreso.felicitacion:nota="¡Parque superado!   ·   Misi recuperó su cascabel"
+	if Progreso.felicitacion:nota="¡Casona superada!   ·   Misi escapó de Titán-900"
 	letra(nota,600,173,1240,56,31,MENTA)
 	for i in Progreso.MAPAS.size():
 		var activo=Progreso.disponible(i)

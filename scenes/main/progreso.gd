@@ -2,13 +2,14 @@ extends Node
 
 const ARCHIVO := "user://michi_progreso.cfg"
 const MENU := "res://scenes/main/main.tscn"
+const VISTA_TEJADOS := "res://assets/Level6/muestra.tscn"
 const MAPAS := [
 	["El callejón de las Goteras", "res://scenes/environments/environment.tscn"],
 	["Las alcantarillas", "res://scenes/levels/level_2.tscn"],
 	["El desguace municipal", "res://scenes/levels/level_3.tscn"],
 	["El parque botánico", "res://scenes/levels/level_4.tscn"],
-	["La casona olvidada", ""],
-	["Los tejados del campanario", ""]
+	["La casona olvidada", "res://scenes/levels/level_5.tscn"],
+	["Los tejados del campanario", "res://scenes/levels/level_6.tscn"]
 ]
 var superados := 0
 var sonido := {"Musica": true, "Efectos": true}
@@ -42,6 +43,8 @@ func al_cambiar():
 		actual.connect("nivel_superado",terminar_tercero,CONNECT_ONE_SHOT)
 	elif actual and actual.scene_file_path == MAPAS[3][1]:
 		actual.connect("nivel_superado",terminar_cuarto,CONNECT_ONE_SHOT)
+	elif actual and actual.scene_file_path == MAPAS[4][1]:
+		actual.connect("nivel_superado",terminar_quinto,CONNECT_ONE_SHOT)
 
 func guardar():
 	var cfg := ConfigFile.new()
@@ -74,6 +77,10 @@ func terminar_tercero():
 
 func terminar_cuarto():
 	completar(4)
+	call_deferred("jugar",4)
+
+func terminar_quinto():
+	completar(5)
 	felicitacion = true
 	call_deferred("volver",true)
 
@@ -103,7 +110,11 @@ func _unhandled_input(event):
 	if not event.is_action_pressed("ui_cancel") or is_instance_valid(pausa):
 		return
 	var escena := get_tree().current_scene
-	if not escena or not escena.scene_file_path in [MAPAS[0][1], MAPAS[1][1], MAPAS[2][1], MAPAS[3][1]]:
+	if escena and escena.scene_file_path == VISTA_TEJADOS:
+		get_viewport().set_input_as_handled()
+		call_deferred("volver", true)
+		return
+	if not escena or not escena.scene_file_path in [MAPAS[0][1], MAPAS[1][1], MAPAS[2][1], MAPAS[3][1], MAPAS[4][1], MAPAS[5][1]]:
 		return
 	var p = escena.get_node_or_null("Player")
 	if not p or p.interactuando or p.descansando or p.reapareciendo or p.objeto_equipado != "":

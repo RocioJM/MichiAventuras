@@ -1,0 +1,63 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Level5/titan/titan.png" id="1_eyinw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddv53"]
+atlas = ExtResource("1_eyinw")
+region = Rect2(0, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnv5k"]
+atlas = ExtResource("1_eyinw")
+region = Rect2(768, 0, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2wr8"]
+atlas = ExtResource("1_eyinw")
+region = Rect2(768, 512, 768, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q40jj"]
+atlas = ExtResource("1_eyinw")
+region = Rect2(0, 512, 768, 512)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddv53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnv5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddv53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnv5k")
+}],
+"loop": 0,
+"name": &"alerta",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2wr8")
+}],
+"loop": 0,
+"name": &"atascado",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q40jj")
+}],
+"loop": 0,
+"name": &"carga",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddv53")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 6.0
+}]
